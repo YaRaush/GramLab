@@ -6,347 +6,317 @@
     <title>GramLab — лаборатория грамотной речи</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Шрифты: Onest (интерфейс), Caveat и Marck Script (учительский почерк) -->
+    <!-- Google Fonts: Inter (интерфейс), Caveat и Marck Script (учительский почерк) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Marck+Script&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- html2pdf.js для сохранения сертификата в PDF -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Marck+Script&display=swap" rel="stylesheet">
+    <!-- html2pdf.js для скачивания сертификата в PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <style>
         :root {
-            --desk: #e9e2d0;
-            --paper: #fffdf5;
-            --grid: rgba(59, 130, 246, 0.16);
-            --grid-major: rgba(59, 130, 246, 0.24);
-            --margin-red: rgba(220, 38, 38, 0.6);
-            --ink: #1b3b73;
-            --ink-soft: #31569a;
-            --marker: #fff176;
-            --nav-bg: #162447;
-            --accent-yellow: #fde047;
+            --desk: #f1f5f9;
+            --paper: #fcfdff;
+            --grid: #e6eef8;
+            --margin-red: #dc6b6b;
+            --ink: #1b365d;
+            --ink-muted: #475569;
             --pen-red: #dc2626;
             --pen-green: #15803d;
         }
 
-        * { box-sizing: border-box; }
-        html, body { margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden; }
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
 
         body {
-            font-family: 'Onest', system-ui, -apple-system, sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             color: var(--ink);
             background-color: var(--desk);
-            background-image:
-                radial-gradient(circle at 15% 15%, rgba(255,255,255,0.55) 0%, transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(255,241,118,0.22) 0%, transparent 45%);
             display: flex;
             flex-direction: column;
         }
 
-        /* Компактная тёмно-синяя шапка-линейка */
-        .top-ruler {
-            background: linear-gradient(90deg, #0f1b38 0%, var(--nav-bg) 50%, #1d3261 100%);
-            border-bottom: 3px solid var(--accent-yellow);
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+        /* Минималистичная шапка */
+        .site-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
         }
 
-        .logo-square {
-            width: 38px;
-            height: 38px;
+        .logo-box {
+            width: 36px;
+            height: 36px;
             border-radius: 10px;
-            background: var(--accent-yellow);
-            color: #0f1b38;
-            font-weight: 900;
-            font-size: 1.35rem;
+            background-color: var(--ink);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.25rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
             flex-shrink: 0;
         }
 
-        /* Тетрадный разворот */
-        .spread-shell {
+        /* Контейнер тетрадного листа */
+        .notebook-stage {
             width: 100%;
-            max-width: 1200px;
-            margin: 18px auto 14px;
+            max-width: 1040px;
+            margin: 24px auto 20px;
             padding: 0 12px;
             flex: 1;
             display: flex;
             flex-direction: column;
             perspective: 1800px;
         }
+
         @media (min-width: 768px) {
-            .spread-shell { margin: 22px auto 18px; padding: 0 22px; }
+            .notebook-stage {
+                margin: 32px auto 24px;
+                padding: 0 24px;
+            }
         }
 
-        .notebook-spread {
+        /* Чистый тетрадный лист в тонкую голубую клетку с одним красным полем */
+        .notebook-page {
             position: relative;
             background-color: var(--paper);
             background-image:
                 linear-gradient(to right, var(--grid) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid) 1px, transparent 1px),
-                linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
-            background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
-            border-radius: 18px;
-            border: 2px solid #cbd5e1;
-            box-shadow:
-                0 22px 45px rgba(15, 23, 42, 0.16),
-                0 0 0 6px rgba(255, 253, 245, 0.7),
-                0 0 0 8px rgba(27, 59, 115, 0.18);
+                linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+            background-size: 20px 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(27, 54, 93, 0.07), 0 1px 3px rgba(27, 54, 93, 0.05);
             overflow: hidden;
             flex: 1;
             transform-style: preserve-3d;
         }
 
-        /* Двойное красное поле слева */
-        .double-margin { position: relative; }
+        /* Одно тонкое красное поле слева */
+        .page-content {
+            position: relative;
+            padding: 24px 18px 28px;
+        }
+
         @media (min-width: 768px) {
-            .double-margin::before {
+            .notebook-page::before {
                 content: '';
                 position: absolute;
                 top: 0;
                 bottom: 0;
                 left: 52px;
-                width: 2px;
-                background: var(--margin-red);
-                box-shadow: 5px 0 0 var(--margin-red);
+                width: 1.5px;
+                background-color: var(--margin-red);
                 pointer-events: none;
                 z-index: 2;
             }
-            .spread-pad { padding: 32px 34px 32px 80px; }
-        }
-        @media (max-width: 767px) {
-            .spread-pad { padding: 18px 16px; }
+            .page-content {
+                padding: 40px 44px 44px 80px;
+            }
         }
 
-        /* Сгиб посередине на ПК для главной страницы */
-        @media (min-width: 1024px) {
-            .spread-grid {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                position: relative;
-            }
-            .spread-grid::after {
-                content: '';
-                position: absolute;
-                top: -32px;
-                bottom: -32px;
-                left: 50%;
-                width: 34px;
-                transform: translateX(-50%);
-                background: linear-gradient(
-                    to right,
-                    rgba(15, 23, 42, 0) 0%,
-                    rgba(15, 23, 42, 0.08) 42%,
-                    rgba(15, 23, 42, 0.16) 50%,
-                    rgba(15, 23, 42, 0.08) 58%,
-                    rgba(15, 23, 42, 0) 100%
-                );
-                pointer-events: none;
-                z-index: 1;
-            }
-            .page-left { padding-right: 36px; }
-            .page-right { padding-left: 36px; }
-        }
-        @media (max-width: 1023px) {
-            .spread-grid { display: flex; flex-direction: column; gap: 28px; }
+        /* Учительский рукописный шрифт — ТОЛЬКО для образцов, оценок и подписи */
+        .teacher-hand {
+            font-family: 'Caveat', 'Marck Script', cursive;
+            letter-spacing: 0.01em;
         }
 
-        /* 3D-анимация перелистывания страницы тетради */
+        .teacher-script {
+            font-family: 'Marck Script', 'Caveat', cursive;
+        }
+
+        .wrong-strike {
+            color: #991b1b;
+            text-decoration: line-through;
+            text-decoration-color: var(--pen-red);
+            text-decoration-thickness: 2px;
+        }
+
+        /* Чистые карточки и поля */
+        .clean-card {
+            background-color: rgba(255, 255, 255, 0.96);
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(27, 54, 93, 0.04);
+        }
+
+        .line-field {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background-color: #ffffff;
+            color: var(--ink);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .line-field:focus {
+            outline: none;
+            border-color: var(--ink);
+            box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.1);
+        }
+
+        .btn-ink {
+            background-color: var(--ink);
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: background-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .btn-ink:hover:not(:disabled) {
+            background-color: #142a4a;
+            transform: translateY(-1px);
+        }
+
+        .btn-ink:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Горизонтальный маршрут из 4 карточек */
+        .route-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .route-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 520px) {
+            .route-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .route-card {
+            background-color: rgba(255, 255, 255, 0.96);
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .route-card.active {
+            border: 2px solid var(--ink);
+            box-shadow: 0 6px 16px rgba(27, 54, 93, 0.08);
+        }
+
+        .route-card.done {
+            border-color: #16a34a;
+            background-color: #f0fdf4;
+        }
+
+        .route-card.locked {
+            background-color: #f8fafc;
+            border-style: dashed;
+            border-color: #cbd5e1;
+            opacity: 0.78;
+        }
+
+        /* Варианты ответа */
+        .option-btn {
+            border: 1.5px solid #cbd5e1;
+            background-color: #ffffff;
+            border-radius: 12px;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--ink);
+            background-color: #f8fafc;
+            transform: translateY(-1px);
+        }
+
+        /* 3D-анимация перелистывания страницы */
         .page-flip-in {
             transform-origin: left center;
             animation: pageFlipIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            box-shadow: -14px 0 28px rgba(15, 23, 42, 0.12);
         }
 
         .page-flip-back-in {
             transform-origin: right center;
             animation: pageFlipBackIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            box-shadow: 14px 0 28px rgba(15, 23, 42, 0.12);
         }
 
-        .page-crease-overlay {
+        .flip-shadow {
             position: absolute;
             inset: 0;
             pointer-events: none;
             z-index: 20;
             opacity: 0;
-            background: linear-gradient(
-                90deg,
-                rgba(15, 23, 42, 0.24) 0%,
-                rgba(15, 23, 42, 0.08) 18%,
-                rgba(255, 255, 255, 0.35) 36%,
-                rgba(15, 23, 42, 0) 70%
-            );
+            background: linear-gradient(90deg, rgba(27, 54, 93, 0.14) 0%, rgba(27, 54, 93, 0.04) 24%, rgba(255, 255, 255, 0) 60%);
         }
 
-        .page-crease-overlay.active {
-            animation: creaseSweep 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .flip-shadow.active {
+            animation: shadowSweep 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         @keyframes pageFlipIn {
             0% {
                 opacity: 0.35;
-                transform: perspective(1600px) rotateY(-28deg) translateX(18px) scale(0.985);
+                transform: perspective(1600px) rotateY(-20deg) translateX(18px);
             }
             100% {
                 opacity: 1;
-                transform: perspective(1600px) rotateY(0deg) translateX(0) scale(1);
+                transform: perspective(1600px) rotateY(0deg) translateX(0);
             }
         }
 
         @keyframes pageFlipBackIn {
             0% {
                 opacity: 0.35;
-                transform: perspective(1600px) rotateY(24deg) translateX(-18px) scale(0.985);
+                transform: perspective(1600px) rotateY(20deg) translateX(-18px);
             }
             100% {
                 opacity: 1;
-                transform: perspective(1600px) rotateY(0deg) translateX(0) scale(1);
+                transform: perspective(1600px) rotateY(0deg) translateX(0);
             }
         }
 
-        @keyframes creaseSweep {
-            0% { opacity: 0.9; transform: translateX(-12%); }
-            100% { opacity: 0; transform: translateX(35%); }
+        @keyframes shadowSweep {
+            0% { opacity: 0.9; transform: translateX(-8%); }
+            100% { opacity: 0; transform: translateX(30%); }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .page-flip-in,
-            .page-flip-back-in,
-            .page-crease-overlay.active {
+            .page-flip-in, .page-flip-back-in, .flip-shadow.active {
                 animation: none !important;
-                transform: none !important;
-                opacity: 1 !important;
             }
         }
 
-        /* Рукописные шрифты и жёлтый маркер */
-        .handwriting { font-family: 'Caveat', cursive; letter-spacing: 0.02em; }
-        .teacher-script { font-family: 'Marck Script', 'Caveat', cursive; }
-
-        .marker {
-            background: linear-gradient(102deg, rgba(255,241,118,0) 0.5%, var(--marker) 3%, #ffe94d 94%, rgba(255,241,118,0) 99%);
-            padding: 0.04em 0.34em;
-            border-radius: 5px;
-            box-decoration-break: clone;
-            -webkit-box-decoration-break: clone;
-        }
-
-        .red-strike {
-            position: relative;
-            color: #991b1b;
-            display: inline-block;
-        }
-        .red-strike::after {
-            content: '';
-            position: absolute;
-            left: -4px;
-            right: -4px;
-            top: 52%;
-            height: 2.5px;
-            background: var(--pen-red);
-            border-radius: 99px;
-            transform: rotate(-3deg);
-        }
-
-        /* Карточки и формы */
-        .ink-card {
-            background: rgba(255, 255, 255, 0.92);
-            border: 1.5px solid #cbd5e1;
-            border-radius: 16px;
-            box-shadow: 0 6px 18px rgba(27, 59, 115, 0.07);
-        }
-
-        .trap-yellow {
-            background: linear-gradient(160deg, #fff9c4 0%, #fff176 62%, #ffee58 100%);
-            border: 1.5px solid #eab308;
-            border-radius: 16px;
-            box-shadow: 4px 6px 0 rgba(202, 138, 4, 0.18);
-        }
-
-        .ink-input {
-            width: 100%;
-            padding: 10px 13px;
-            border-radius: 11px;
-            border: 1.5px solid #93c5fd;
-            background: #ffffff;
-            color: var(--ink);
-            font-weight: 500;
-            transition: all 0.15s ease;
-        }
-        .ink-input:focus {
-            outline: none;
-            border-color: var(--ink);
-            box-shadow: 0 0 0 3px rgba(27, 59, 115, 0.14);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #1b3b73 0%, #162447 100%);
-            color: #ffffff;
-            font-weight: 700;
-            border-radius: 12px;
-            box-shadow: 0 5px 14px rgba(22, 36, 71, 0.28);
-            transition: all 0.16s ease;
-        }
-        .btn-primary:hover:not(:disabled) {
-            transform: translateY(-1px);
-            box-shadow: 0 8px 18px rgba(22, 36, 71, 0.34);
-        }
-
-        .option-btn {
-            border: 2px solid #cbd5e1;
-            background: #ffffff;
-            border-radius: 13px;
-            transition: all 0.15s ease;
-        }
-        .option-btn:hover:not(:disabled) {
-            border-color: var(--ink);
-            background: #eff6ff;
-            transform: translateY(-1px);
-        }
-
-        /* Карточки этапов */
-        .stage-card {
-            border-radius: 14px;
-            border: 1.5px solid #cbd5e1;
-            background: rgba(255, 255, 255, 0.94);
-            transition: all 0.16s ease;
-        }
-        .stage-card.active {
-            border-color: var(--ink);
-            border-width: 2px;
-            box-shadow: 0 6px 16px rgba(27, 59, 115, 0.14);
-        }
-        .stage-card.done {
-            border-color: #16a34a;
-            background: linear-gradient(90deg, #f0fdf4 0%, #ffffff 100%);
-        }
-        .stage-card.locked {
-            border-style: dashed;
-            border-color: #94a3b8;
-            background: rgba(248, 250, 252, 0.85);
-            opacity: 0.78;
-        }
-
-        /* Печать с оценкой */
+        /* Круглая печать с оценкой */
         .grade-stamp {
-            width: 108px;
-            height: 108px;
+            width: 104px;
+            height: 104px;
             border-radius: 999px;
-            border: 4.5px solid var(--pen-red);
+            border: 3.5px solid var(--pen-red);
             color: var(--pen-red);
-            background: rgba(254, 242, 242, 0.9);
-            transform: rotate(-8deg);
+            background-color: #fef2f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-6deg);
+            flex-shrink: 0;
         }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-view { animation: fadeUp 0.25s ease-out forwards; }
 
         #confettiCanvas {
             position: fixed;
@@ -357,14 +327,17 @@
             z-index: 60;
         }
 
+        /* Стили печати */
         @media print {
-            body { background: #fff !important; }
-            .top-ruler, .double-margin::before, .page-crease-overlay, footer,
+            body { background: #ffffff !important; }
+            .site-header, .notebook-page::before, .flip-shadow, footer,
             #homeView, #gameView, #levelCompleteView,
-            #resultSummary, #resultActions, #cheatsheetModal, #confettiCanvas { display: none !important; }
-            .spread-shell { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
-            .notebook-spread { border: none !important; box-shadow: none !important; background: #fff !important; }
-            .spread-pad { padding: 0 !important; }
+            #resultSummary, #resultActions, #cheatsheetModal, #confettiCanvas {
+                display: none !important;
+            }
+            .notebook-stage { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+            .notebook-page { border: none !important; box-shadow: none !important; background: #ffffff !important; }
+            .page-content { padding: 0 !important; }
             #finalView { display: block !important; }
             #certificateWrapper { border: none !important; box-shadow: none !important; padding: 0 !important; }
         }
@@ -374,238 +347,227 @@
 
     <canvas id="confettiCanvas"></canvas>
 
-    <!-- КОМПАКТНАЯ ТЁМНО-СИНЯЯ ШАПКА-ЛИНЕЙКА -->
-    <header class="top-ruler sticky top-0 z-30">
-        <div class="max-w-[1200px] mx-auto px-4 md:px-6 py-2.5 flex items-center justify-between gap-3 flex-wrap">
+    <!-- МИНИМАЛИСТИЧНАЯ ШАПКА -->
+    <header class="site-header sticky top-0 z-30">
+        <div class="max-w-[1040px] mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-3">
             <button onclick="goHome()" class="flex items-center gap-2.5 text-left focus:outline-none">
-                <div class="logo-square">G</div>
+                <div class="logo-box">G</div>
                 <div class="leading-tight">
-                    <div class="text-white font-extrabold text-lg sm:text-xl tracking-tight">GramLab</div>
-                    <div class="text-blue-200 text-[11px] sm:text-xs font-medium hidden sm:block">лаборатория грамотной речи</div>
+                    <div class="font-bold text-[#1b365d] text-sm sm:text-base tracking-tight">
+                        GramLab <span class="hidden sm:inline font-normal text-slate-500">— лаборатория грамотной речи</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 sm:hidden">лаборатория грамотной речи</div>
                 </div>
             </button>
 
-            <div class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-yellow-300/60 text-yellow-200 text-xs font-bold">
+            <div class="hidden md:block text-xs font-semibold text-slate-500 bg-slate-100 border border-slate-200 px-3 py-1 rounded-full">
                 3 уровня · 30 заданий
             </div>
 
             <div class="flex items-center gap-2">
-                <button onclick="toggleSound()" title="Звуковые эффекты"
-                    class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition">
+                <button onclick="toggleSound()" title="Звук"
+                    class="w-9 h-9 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center transition">
                     <span id="soundIcon">🔊</span>
                 </button>
                 <button onclick="openCheatsheet()"
-                    class="px-3.5 py-2 rounded-lg bg-yellow-300 hover:bg-yellow-200 text-[#0f1b38] font-extrabold text-xs sm:text-sm shadow transition flex items-center gap-1.5">
-                    <span>📖</span>
-                    <span>Шпаргалка</span>
+                    class="px-3.5 py-2 rounded-lg border border-[#1b365d] text-[#1b365d] hover:bg-[#1b365d] hover:text-white font-semibold text-xs sm:text-sm transition">
+                    Шпаргалка
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- ОСНОВНОЙ РАЗВОРОТ ТЕТРАДИ -->
-    <main class="spread-shell">
-        <div id="notebookSpread" class="notebook-spread double-margin">
-            <div id="pageCreaseOverlay" class="page-crease-overlay"></div>
-            <div id="spreadPad" class="spread-pad">
+    <!-- ОСНОВНОЙ ТЕТРАДНЫЙ ЛИСТ -->
+    <main class="notebook-stage">
+        <div id="notebookPage" class="notebook-page">
+            <div id="flipShadow" class="flip-shadow"></div>
+            <div class="page-content">
 
-                <!-- 1. ГЛАВНАЯ СТРАНИЦА (РАЗВОРОТ ИЗ ДВУХ СТРАНИЦ) -->
-                <section id="homeView" class="animate-view">
-                    <div class="spread-grid">
+                <!-- 1. ГЛАВНАЯ (ТИТУЛЬНАЯ) СТРАНИЦА -->
+                <section id="homeView" class="space-y-8">
 
-                        <!-- ЛЕВАЯ СТРАНИЦА -->
-                        <div class="page-left space-y-6">
-                            <div class="space-y-3">
-                                <div class="inline-flex md:hidden items-center px-3 py-1 rounded-full bg-yellow-200 text-[#0f1b38] text-xs font-bold">
-                                    3 уровня · 30 заданий
+                    <!-- Центрированный заголовок без жёлтой заливки -->
+                    <div class="text-center max-w-2xl mx-auto space-y-3 pt-2">
+                        <div class="text-xs font-semibold uppercase tracking-widest text-slate-500">
+                            Русский язык · 8 класс · 3 уровня · 30 заданий
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#1b365d] tracking-tight leading-tight">
+                            Грамотная речь без лишних ошибок
+                        </h1>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Интерактивный тренажёр в формате школьной тетради: отработка согласования слов, падежного управления и речевых норм с проверкой и именным сертификатом.
+                        </p>
+                    </div>
+
+                    <!-- Форма входа в одну линию на ПК / карточка ученика -->
+                    <div id="loginCard" class="clean-card p-5">
+                        <form id="studentForm" onsubmit="handleLogin(event)" class="space-y-3">
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                                <div class="md:col-span-3">
+                                    <label for="firstNameInput" class="block text-xs font-semibold text-slate-600 mb-1">Имя</label>
+                                    <input id="firstNameInput" type="text" placeholder="Алина" class="line-field">
                                 </div>
-                                <h1 class="text-3xl sm:text-4xl font-extrabold text-[#1b3b73] leading-[1.15]">
-                                    <span class="marker">Грамотная речь</span> без лишних ошибок
-                                </h1>
-                                <p class="text-slate-700 text-base leading-relaxed">
-                                    Тетрадь-тренажёр по русскому языку для 8 класса: согласование слов, падежные нормы, правка предложений и мини-текст с самопроверкой.
+                                <div class="md:col-span-4">
+                                    <label for="lastNameInput" class="block text-xs font-semibold text-slate-600 mb-1">Фамилия</label>
+                                    <input id="lastNameInput" type="text" placeholder="Смирнова" class="line-field">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label for="classInput" class="block text-xs font-semibold text-slate-600 mb-1">Класс</label>
+                                    <input id="classInput" type="text" placeholder="8А" class="line-field">
+                                </div>
+                                <div class="md:col-span-3">
+                                    <button type="submit" class="btn-ink w-full px-5 py-2.5 text-sm sm:text-base">
+                                        Начать
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="loginError" class="hidden text-xs sm:text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                                Пожалуйста, заполни все поля: имя, фамилию и класс.
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="welcomeCard" class="hidden clean-card p-5">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
+                                    <span>Тетрадь ученика</span>
+                                    <span>·</span>
+                                    <span class="text-[#1b365d]">Баллы: <span id="homeTotalScore">0</span> / 30</span>
+                                </div>
+                                <h2 id="greetingTitle" class="text-lg sm:text-xl font-bold text-[#1b365d]">Привет!</h2>
+                                <p class="text-xs sm:text-sm text-slate-600">
+                                    Правила: 1 балл за верный ответ · подсказка 50:50 один раз на 1 и 2 уровнях · прохождение строго по порядку: 1 → 2 → 3 → Сертификат.
                                 </p>
                             </div>
-
-                            <!-- Форма входа -->
-                            <div id="loginCard" class="ink-card p-5 sm:p-6 space-y-4">
-                                <div class="flex items-center justify-between border-b border-blue-900/10 pb-2.5">
-                                    <h2 class="text-lg font-extrabold text-[#1b3b73]">✍️ Подпиши тетрадь</h2>
-                                    <span class="teacher-script text-2xl text-blue-700">8 класс</span>
-                                </div>
-                                <form id="studentForm" onsubmit="handleLogin(event)" class="space-y-3.5">
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                        <div>
-                                            <label for="firstNameInput" class="block text-xs font-bold text-slate-600 mb-1">Имя *</label>
-                                            <input id="firstNameInput" type="text" placeholder="Алина" class="ink-input">
-                                        </div>
-                                        <div>
-                                            <label for="lastNameInput" class="block text-xs font-bold text-slate-600 mb-1">Фамилия *</label>
-                                            <input id="lastNameInput" type="text" placeholder="Смирнова" class="ink-input">
-                                        </div>
-                                    </div>
-                                    <div class="sm:w-1/2">
-                                        <label for="classInput" class="block text-xs font-bold text-slate-600 mb-1">Класс *</label>
-                                        <input id="classInput" type="text" placeholder="8А" class="ink-input">
-                                    </div>
-                                    <div id="loginError" class="hidden text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2">
-                                        Пожалуйста, заполни имя, фамилию и класс, чтобы начать.
-                                    </div>
-                                    <button type="submit" class="btn-primary w-full sm:w-auto px-7 py-3 text-sm sm:text-base">
-                                        Начать работу →
-                                    </button>
-                                </form>
-                            </div>
-
-                            <!-- Приветствие после входа -->
-                            <div id="welcomeCard" class="hidden ink-card p-5 sm:p-6 space-y-4">
-                                <div class="flex flex-wrap items-start justify-between gap-2">
-                                    <div>
-                                        <div class="text-xs font-bold uppercase tracking-wider text-blue-700">Ученик</div>
-                                        <h2 id="greetingTitle" class="text-2xl font-extrabold text-[#1b3b73] mt-0.5">Привет!</h2>
-                                    </div>
-                                    <button onclick="switchStudent()"
-                                        class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 border border-slate-200 transition">
-                                        Сменить ученика
-                                    </button>
-                                </div>
-                                <ul class="text-sm text-slate-700 space-y-1.5 bg-blue-50/70 rounded-xl p-3.5 border border-blue-100">
-                                    <li>• <strong>1 балл</strong> за верный ответ (всего 30 заданий).</li>
-                                    <li>• Строго по порядку: <strong>1 → 2 → 3 → Сертификат</strong>.</li>
-                                    <li>• Подсказка <strong>50:50</strong> доступна по 1 разу на 1 и 2 уровнях.</li>
-                                </ul>
-                                <div class="flex flex-wrap items-center gap-3">
-                                    <button id="mainStartBtn" onclick="startNextAvailableLevel()" class="btn-primary px-7 py-3 text-sm sm:text-base">
-                                        Начать →
-                                    </button>
-                                    <button id="viewCertificateBtn" onclick="openFinalView()"
-                                        class="hidden px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition">
-                                        Сертификат
-                                    </button>
-                                    <div class="ml-auto px-3 py-1.5 rounded-lg bg-yellow-100 border border-yellow-300 text-sm font-bold text-amber-950">
-                                        Баллы: <span id="homeTotalScore">0</span> / 30
-                                    </div>
-                                </div>
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button id="mainStartBtn" onclick="startNextAvailableLevel()" class="btn-ink px-5 py-2.5 text-sm">
+                                    Начать
+                                </button>
+                                <button id="viewCertificateBtn" onclick="openFinalView()"
+                                    class="hidden px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition">
+                                    Сертификат
+                                </button>
+                                <button onclick="switchStudent()"
+                                    class="px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+                                    Сменить ученика
+                                </button>
                             </div>
                         </div>
+                    </div>
 
-                        <!-- ПРАВАЯ СТРАНИЦА -->
-                        <div class="page-right space-y-5">
-                            <!-- Жёлтый блок «Ловушка дня» -->
-                            <div class="trap-yellow p-5 space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-950 bg-white/75 px-2.5 py-1 rounded-full border border-amber-400/70">
-                                        📌 Ловушка дня
-                                    </span>
-                                    <span id="trapCounter" class="text-xs font-bold text-amber-900">1 / 6</span>
+                    <!-- Горизонтальный маршрут из 4 карточек -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Маршрут прохождения</h2>
+                            <span class="text-xs text-slate-500">1 → 2 → 3 → Сертификат</span>
+                        </div>
+                        <div id="levelsGrid" class="route-grid"></div>
+                    </div>
+
+                    <!-- Спокойный блок «Ловушка дня» -->
+                    <div class="clean-card p-5">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="space-y-1 md:w-1/3">
+                                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                                    Ловушка дня · <span id="trapCounter">1 / 5</span>
                                 </div>
-                                <div class="text-center py-1 space-y-1">
-                                    <div class="text-lg font-semibold"><span id="trapWrong" class="red-strike">одел пальто</span></div>
-                                    <div class="handwriting text-4xl font-bold text-emerald-800 leading-none">
-                                        → <span id="trapRight">надел пальто</span>
-                                    </div>
-                                </div>
-                                <p id="trapRule" class="text-xs sm:text-sm text-amber-950 bg-white/75 rounded-xl p-3 border border-amber-400/50 leading-snug">
+                                <p id="trapRule" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                                     «Одеть» можно кого-то, а «надеть» — что-то на себя.
                                 </p>
-                                <div class="flex justify-between gap-2">
-                                    <button onclick="changeTrap(-1)" class="px-3 py-1.5 rounded-lg bg-white/85 hover:bg-white text-amber-950 font-bold text-xs border border-amber-400/70 transition">← Назад</button>
-                                    <button onclick="changeTrap(1)" class="px-3.5 py-1.5 rounded-lg bg-amber-950 hover:bg-amber-900 text-yellow-200 font-bold text-xs transition">Другой пример →</button>
-                                </div>
                             </div>
 
-                            <!-- 3 карточки-этапа строгого последовательного маршрута -->
-                            <div class="space-y-2.5">
-                                <div class="flex items-center justify-between px-1">
-                                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#1b3b73]">
-                                        Маршрут прохождения (1 → 2 → 3 → Сертификат)
-                                    </h2>
-                                </div>
-                                <div id="levelsGrid" class="flex flex-col gap-2.5"></div>
+                            <div class="flex-1 flex flex-wrap items-center justify-center gap-4 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <span id="trapWrong" class="wrong-strike text-base sm:text-lg font-medium">одел пальто</span>
+                                <span class="text-slate-400 font-bold">→</span>
+                                <span id="trapRight" class="teacher-script text-3xl font-bold text-[#1b365d] leading-none">надел пальто</span>
+                            </div>
+
+                            <div class="shrink-0 flex justify-end">
+                                <button onclick="nextTrap()"
+                                    class="w-full md:w-auto px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-[#1b365d] font-semibold text-sm transition whitespace-nowrap">
+                                    Другой пример →
+                                </button>
                             </div>
                         </div>
-
                     </div>
+
                 </section>
 
                 <!-- 2. ИГРОВОЙ ЭКРАН -->
                 <section id="gameView" class="hidden max-w-3xl mx-auto space-y-5">
-                    <div class="ink-card p-4 space-y-2.5">
+                    <div class="clean-card p-4 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <button onclick="goHome()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
-                                ← К тетради
+                            <button onclick="goHome()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                                ← На главную
                             </button>
-                            <div id="gameLevelTitle" class="font-extrabold text-[#1b3b73] text-sm sm:text-base">
+                            <div id="gameLevelTitle" class="font-bold text-[#1b365d] text-sm sm:text-base">
                                 1. «Новичок»
                             </div>
-                            <div class="flex items-center gap-2 text-xs sm:text-sm font-bold">
-                                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1b3b73] border border-blue-200">
-                                    ⭐ <span id="gameScore">0</span> / 30
-                                </span>
-                                <span class="px-2.5 py-1 rounded-lg bg-orange-50 text-orange-700 border border-orange-200">
-                                    Серия: <span id="gameStreak">0</span>
-                                </span>
+                            <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold text-slate-700">
+                                <span>Баллы: <strong id="gameScore" class="text-[#1b365d]">0</strong>/30</span>
+                                <span>Серия: <strong id="gameStreak" class="text-emerald-700">0</strong></span>
                             </div>
                         </div>
                         <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] font-bold text-slate-500">
+                            <div class="flex justify-between text-[11px] font-medium text-slate-500">
                                 <span id="questionCounter">Задание 1 из 10</span>
                                 <span id="progressPercent">10%</span>
                             </div>
                             <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-                                <div id="progressBar" class="h-full bg-[#1b3b73] rounded-full transition-all duration-300" style="width: 10%;"></div>
+                                <div id="progressBar" class="h-full bg-[#1b365d] rounded-full transition-all duration-300" style="width: 10%;"></div>
                             </div>
                         </div>
                     </div>
 
-                    <div id="questionSheet" class="ink-card p-5 sm:p-8 space-y-5">
+                    <div id="questionSheet" class="clean-card p-5 sm:p-8 space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span id="taskBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-[#1b3b73]">
+                            <span id="taskBadge" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                                 Вопрос
                             </span>
                             <button id="hint5050Btn" onclick="useHint5050()"
-                                class="hidden px-3.5 py-1.5 rounded-lg bg-yellow-200 hover:bg-yellow-300 text-amber-950 border border-yellow-400 text-xs font-bold transition">
-                                ✂️ Подсказка 50:50
+                                class="hidden px-3 py-1.5 rounded-lg border border-[#1b365d] text-[#1b365d] hover:bg-slate-50 text-xs font-semibold transition">
+                                Подсказка 50:50
                             </button>
                         </div>
 
-                        <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed whitespace-pre-line"></h3>
+                        <h3 id="questionText" class="text-lg sm:text-xl font-bold text-[#1b365d] leading-relaxed whitespace-pre-line"></h3>
 
                         <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
                         <div id="expertContainer" class="hidden space-y-4">
-                            <textarea id="expertInput" rows="3" placeholder="Запиши свой вариант ответа..." class="ink-input resize-y text-base"></textarea>
+                            <textarea id="expertInput" rows="3" placeholder="Запиши свой вариант ответа..." class="line-field resize-y text-base"></textarea>
                             <div id="expertCheckAction">
-                                <button onclick="revealExpertAnswer()" class="btn-primary px-6 py-2.5 text-sm sm:text-base">
+                                <button onclick="revealExpertAnswer()" class="btn-ink px-6 py-2.5 text-sm">
                                     Проверить себя
                                 </button>
                             </div>
                             <div id="expertSelfGrade" class="hidden space-y-3">
-                                <div class="p-4 rounded-xl bg-emerald-50 border-2 border-emerald-200">
-                                    <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">Правильный вариант:</div>
-                                    <div id="expertReference" class="handwriting text-3xl font-bold text-emerald-800 leading-snug"></div>
+                                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                                    <div class="text-xs font-semibold uppercase tracking-wider text-emerald-800 mb-1">Эталонный вариант:</div>
+                                    <div id="expertReference" class="teacher-hand text-3xl font-bold text-emerald-800 leading-snug"></div>
                                 </div>
                                 <div class="flex flex-wrap gap-3">
-                                    <button onclick="gradeExpert(true)" class="flex-1 min-w-[220px] px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold transition">
-                                        ✓ Учитель засчитал мой вариант (+1)
+                                    <button onclick="gradeExpert(true)" class="flex-1 min-w-[220px] px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition">
+                                        Учитель засчитал мой вариант (+1)
                                     </button>
-                                    <button onclick="gradeExpert(false)" class="flex-1 min-w-[160px] px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold transition">
+                                    <button onclick="gradeExpert(false)" class="flex-1 min-w-[160px] px-5 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
                                         Есть ошибка (0)
                                     </button>
                                 </div>
                             </div>
                         </div>
 
-                        <div id="feedbackBox" class="hidden rounded-xl p-4 sm:p-5 border-2 space-y-2 animate-view">
+                        <div id="feedbackBox" class="hidden rounded-xl p-4 border space-y-1.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div id="feedbackTitle" class="font-extrabold text-base"></div>
-                                <div id="feedbackCorrectWord" class="handwriting text-2xl sm:text-3xl font-bold text-emerald-800"></div>
+                                <div id="feedbackTitle" class="font-bold text-sm sm:text-base"></div>
+                                <div id="feedbackCorrectWord" class="teacher-hand text-2xl sm:text-3xl font-bold text-emerald-800"></div>
                             </div>
-                            <p id="feedbackRule" class="text-sm text-slate-900 marker inline-block leading-relaxed"></p>
+                            <p id="feedbackRule" class="text-sm text-slate-700 leading-relaxed"></p>
                         </div>
 
                         <div class="flex justify-end">
-                            <button id="nextQuestionBtn" onclick="nextQuestion()" class="hidden btn-primary px-7 py-3 text-sm sm:text-base">
+                            <button id="nextQuestionBtn" onclick="nextQuestion()" class="hidden btn-ink px-6 py-2.5 text-sm">
                                 Дальше →
                             </button>
                         </div>
@@ -613,28 +575,28 @@
                 </section>
 
                 <!-- 3. ЭКРАН ИТОГА УРОВНЯ -->
-                <section id="levelCompleteView" class="hidden max-w-2xl mx-auto">
-                    <div class="ink-card p-6 sm:p-10 text-center space-y-6">
-                        <div id="lvlDoneIcon" class="text-6xl">🎉</div>
-                        <div class="space-y-2">
-                            <div class="text-xs font-extrabold uppercase tracking-widest text-blue-700">Уровень пройден</div>
-                            <h2 id="lvlDoneTitle" class="text-3xl font-extrabold text-[#1b3b73]">Отлично!</h2>
-                            <p id="lvlDoneSubtitle" class="text-slate-600 text-base"></p>
+                <section id="levelCompleteView" class="hidden max-w-xl mx-auto">
+                    <div class="clean-card p-6 sm:p-10 text-center space-y-6">
+                        <div id="lvlDoneIcon" class="text-5xl">✓</div>
+                        <div class="space-y-1.5">
+                            <div class="text-xs font-semibold uppercase tracking-widest text-slate-500">Уровень завершён</div>
+                            <h2 id="lvlDoneTitle" class="text-2xl sm:text-3xl font-extrabold text-[#1b365d]">Отлично!</h2>
+                            <p id="lvlDoneSubtitle" class="text-slate-600 text-sm sm:text-base"></p>
                         </div>
-                        <div class="inline-flex items-center gap-6 px-7 py-4 rounded-2xl bg-blue-50 border-2 border-blue-200">
+                        <div class="inline-flex items-center gap-6 px-6 py-3.5 rounded-xl bg-slate-50 border border-slate-200">
                             <div>
-                                <div class="text-xs font-bold text-slate-500">За уровень</div>
-                                <div id="lvlDoneScore" class="text-3xl font-extrabold text-[#1b3b73]">0 / 10</div>
+                                <div class="text-xs text-slate-500">За уровень</div>
+                                <div id="lvlDoneScore" class="text-2xl font-extrabold text-[#1b365d]">0 / 10</div>
                             </div>
-                            <div class="w-px h-10 bg-blue-200"></div>
+                            <div class="w-px h-9 bg-slate-200"></div>
                             <div>
-                                <div class="text-xs font-bold text-slate-500">Всего баллов</div>
-                                <div id="lvlDoneTotal" class="text-3xl font-extrabold text-emerald-700">0 / 30</div>
+                                <div class="text-xs text-slate-500">Всего баллов</div>
+                                <div id="lvlDoneTotal" class="text-2xl font-extrabold text-emerald-700">0 / 30</div>
                             </div>
                         </div>
                         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                            <button id="lvlNextBtn" onclick="proceedAfterLevel()" class="btn-primary w-full sm:w-auto px-8 py-3.5 text-base"></button>
-                            <button onclick="goHome()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                            <button id="lvlNextBtn" onclick="proceedAfterLevel()" class="btn-ink w-full sm:w-auto px-6 py-3 text-sm sm:text-base"></button>
+                            <button onclick="goHome()" class="w-full sm:w-auto px-5 py-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
                                 На главную
                             </button>
                         </div>
@@ -642,63 +604,64 @@
                 </section>
 
                 <!-- 4. ФИНАЛ И СЕРТИФИКАТ -->
-                <section id="finalView" class="hidden max-w-4xl mx-auto space-y-6">
-                    <div id="resultSummary" class="ink-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-                        <div class="space-y-2 text-center sm:text-left">
-                            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Итоги тренажёра</div>
-                            <h2 id="finalHeadline" class="text-3xl font-extrabold text-[#1b3b73]">Отличный результат!</h2>
-                            <p class="text-slate-700 text-base">Твой результат: <strong id="finalScoreText" class="text-[#1b3b73] text-xl">0 из 30</strong> баллов.</p>
-                            <p id="finalComment" class="text-sm text-slate-600 font-medium"></p>
+                <section id="finalView" class="hidden max-w-3xl mx-auto space-y-6">
+                    <div id="resultSummary" class="clean-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="space-y-1.5 text-center sm:text-left">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Итоги тренажёра</div>
+                            <h2 id="finalHeadline" class="text-2xl sm:text-3xl font-extrabold text-[#1b365d]">Отличный результат!</h2>
+                            <p class="text-slate-700 text-sm sm:text-base">
+                                Итоговый результат: <strong id="finalScoreText" class="text-[#1b365d]">0 из 30</strong> баллов.
+                            </p>
+                            <p id="finalComment" class="text-sm text-slate-600"></p>
                         </div>
-                        <div class="grade-stamp flex items-center justify-center shrink-0">
-                            <span id="finalGradeMark" class="handwriting text-7xl font-bold leading-none">5</span>
+                        <div class="grade-stamp">
+                            <span id="finalGradeMark" class="teacher-hand text-7xl font-bold leading-none">5</span>
                         </div>
                     </div>
 
-                    <div id="certificateWrapper" class="p-2.5 sm:p-4 bg-white rounded-2xl shadow-xl border border-slate-200">
-                        <div id="certificate" class="relative p-6 sm:p-10 rounded-xl border-[6px] border-double border-[#1b3b73] bg-[#fffdf5] text-center overflow-hidden">
-                            <div class="absolute inset-0 pointer-events-none opacity-40" style="background-image: linear-gradient(to right, rgba(59,130,246,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(59,130,246,0.18) 1px, transparent 1px); background-size: 20px 20px;"></div>
+                    <div id="certificateWrapper" class="p-3 sm:p-4 bg-white rounded-2xl shadow-md border border-slate-200">
+                        <div id="certificate" class="relative p-6 sm:p-10 rounded-xl border-4 border-double border-[#1b365d] bg-[#fcfdff] text-center overflow-hidden">
                             <div class="relative z-10 space-y-5">
-                                <div class="flex items-center justify-between border-b border-blue-900/15 pb-4">
+                                <div class="flex items-center justify-between border-b border-slate-200 pb-4">
                                     <div class="flex items-center gap-2.5">
-                                        <div class="logo-square">G</div>
+                                        <div class="logo-box">G</div>
                                         <div class="text-left">
-                                            <div class="text-xl font-extrabold text-[#1b3b73] leading-none">GramLab</div>
-                                            <div class="text-[11px] text-slate-600">лаборатория грамотной речи</div>
+                                            <div class="text-lg font-extrabold text-[#1b365d] leading-none">GramLab</div>
+                                            <div class="text-[11px] text-slate-500">лаборатория грамотной речи</div>
                                         </div>
                                     </div>
-                                    <div class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1b3b73]">Сертификат</div>
+                                    <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#1b365d]">Сертификат</div>
                                 </div>
 
                                 <div>
-                                    <p class="text-sm text-slate-600 font-medium">Настоящим подтверждается, что ученик(ца)</p>
-                                    <div id="certStudentName" class="teacher-script text-4xl sm:text-5xl text-[#1b3b73] border-b-2 border-blue-900/30 inline-block px-8 pb-1 mt-2">
+                                    <p class="text-sm text-slate-600">Настоящим подтверждается, что ученик(ца)</p>
+                                    <div id="certStudentName" class="teacher-script text-4xl sm:text-5xl text-[#1b365d] border-b border-slate-400 inline-block px-8 pb-1 mt-2">
                                         Имя Фамилия
                                     </div>
-                                    <div class="text-slate-700 font-semibold mt-2 text-lg">
-                                        класс <span id="certStudentClass" class="text-[#1b3b73] font-extrabold">8А</span>
+                                    <div class="text-slate-700 font-medium mt-2 text-base">
+                                        класс <span id="certStudentClass" class="font-bold text-[#1b365d]">8А</span>
                                     </div>
                                 </div>
 
-                                <p class="text-slate-700 max-w-xl mx-auto text-sm sm:text-base">
-                                    прошёл(ла) все 3 уровня тренажёра по русскому языку (30 заданий).
+                                <p class="text-slate-600 max-w-lg mx-auto text-sm">
+                                    успешно прошёл(ла) все 3 уровня образовательного тренажёра по русскому языку (30 заданий).
                                 </p>
 
                                 <div class="flex flex-wrap items-center justify-center gap-6">
-                                    <div class="px-5 py-2.5 rounded-xl bg-yellow-100 border border-yellow-300">
-                                        <div class="text-xs font-bold text-amber-900">Баллы</div>
-                                        <div class="text-2xl font-extrabold text-[#1b3b73]"><span id="certScore">0</span> / 30</div>
+                                    <div class="px-5 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                                        <div class="text-xs text-slate-500">Баллы</div>
+                                        <div class="text-xl font-extrabold text-[#1b365d]"><span id="certScore">0</span> / 30</div>
                                     </div>
                                     <div class="px-5 py-2.5 rounded-xl bg-red-50 border border-red-200">
-                                        <div class="text-xs font-bold text-red-800">Оценка</div>
-                                        <div id="certGrade" class="handwriting text-4xl font-bold text-red-600 leading-none">5</div>
+                                        <div class="text-xs text-red-700">Оценка</div>
+                                        <div id="certGrade" class="teacher-hand text-4xl font-bold text-red-600 leading-none">5</div>
                                     </div>
                                 </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 text-left max-w-xl mx-auto text-sm">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 text-left max-w-lg mx-auto text-sm">
                                     <div>
                                         <div class="text-slate-500 text-xs mb-1">Дата:</div>
-                                        <div id="certDate" class="font-bold text-[#1b3b73] border-b border-slate-400 pb-1">28.12.2026</div>
+                                        <div id="certDate" class="font-semibold text-[#1b365d] border-b border-slate-400 pb-1">28.12.2026</div>
                                     </div>
                                     <div>
                                         <div class="text-slate-500 text-xs mb-1">Подпись учителя:</div>
@@ -710,9 +673,9 @@
                     </div>
 
                     <div id="resultActions" class="flex flex-wrap items-center justify-center gap-3">
-                        <button id="pdfBtn" onclick="downloadCertificatePDF()" class="btn-primary px-6 py-3 text-sm sm:text-base">📄 Скачать PDF</button>
-                        <button onclick="window.print()" class="px-6 py-3 rounded-xl bg-white hover:bg-blue-50 text-[#1b3b73] border-2 border-[#1b3b73] font-bold text-sm sm:text-base transition">🖨️ Распечатать</button>
-                        <button onclick="restartAll()" class="px-6 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm sm:text-base transition">↻ Пройти заново</button>
+                        <button id="pdfBtn" onclick="downloadCertificatePDF()" class="btn-ink px-6 py-2.5 text-sm">Скачать PDF</button>
+                        <button onclick="window.print()" class="px-6 py-2.5 rounded-lg border border-[#1b365d] bg-white hover:bg-slate-50 text-[#1b365d] font-semibold text-sm transition">Распечатать</button>
+                        <button onclick="restartAll()" class="px-6 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">Пройти заново</button>
                     </div>
                 </section>
 
@@ -721,48 +684,58 @@
     </main>
 
     <!-- ПОДВАЛ -->
-    <footer class="py-3.5 text-center text-sm font-semibold text-[#1b3b73]/80">
+    <footer class="py-4 text-center text-xs sm:text-sm font-medium text-slate-600">
         Владелец сайта: студентка группы РиЛ-324 Серебрякова Вероника
     </footer>
 
     <!-- МОДАЛЬНАЯ «ШПАРГАЛКА» -->
-    <div id="cheatsheetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm">
-        <div class="bg-[#fffdf5] border-2 border-[#1b3b73] rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 animate-view">
-            <div class="flex items-center justify-between border-b border-blue-900/15 pb-3">
-                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1b3b73]">📖 Шпаргалка</h2>
-                <button onclick="closeCheatsheet()" class="w-9 h-9 rounded-lg bg-slate-100 hover:bg-red-100 text-slate-700 hover:text-red-600 font-bold transition">✕</button>
+    <div id="cheatsheetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h2 class="text-lg sm:text-xl font-bold text-[#1b365d]">Шпаргалка грамотной речи</h2>
+                <button onclick="closeCheatsheet()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold transition">✕</button>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b-2 border-[#1b3b73]/20 text-xs uppercase tracking-wider text-slate-500">
-                            <th class="py-2.5 pr-3">Верно</th>
-                            <th class="py-2.5 pl-3">Ошибка</th>
+                        <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                            <th class="py-2 pr-3">Верно</th>
+                            <th class="py-2 pl-3">Ошибка</th>
                         </tr>
                     </thead>
-                    <tbody id="cheatsheetBody" class="divide-y divide-slate-200"></tbody>
+                    <tbody id="cheatsheetBody" class="divide-y divide-slate-100"></tbody>
                 </table>
             </div>
             <div class="flex justify-end pt-2">
-                <button onclick="closeCheatsheet()" class="btn-primary px-6 py-2.5 text-sm">Закрыть</button>
+                <button onclick="closeCheatsheet()" class="btn-ink px-5 py-2 text-sm">Закрыть</button>
             </div>
         </div>
     </div>
 
     <script>
+        /* Данные для «Ловушки дня» (5 примеров) */
         const TRAPS_DATA = [
             { right: 'надел пальто', wrong: 'одел пальто', rule: '«Одеть» можно кого-то, а «надеть» — что-то на себя.' },
-            { right: 'их команда', wrong: 'ихняя команда', rule: 'Слова «ихний» нет в литературном языке. Только «их».' },
+            { right: 'их команда', wrong: 'ихняя команда', rule: 'Слова «ихний» нет в литературном языке. Верно — только «их».' },
             { right: 'согласно расписанию', wrong: 'согласно расписания', rule: 'Предлог «согласно» требует дательного падежа (чему?).' },
             { right: 'оплатить проезд', wrong: 'оплатить за проезд', rule: 'Глагол «оплатить» употребляется без предлога «за».' },
-            { right: 'скучаю по родным', wrong: 'скучаю за родными', rule: 'Скучать нужно «по» кому-либо (дательный падеж).' },
             { right: 'класть на стол', wrong: 'ложить на стол', rule: 'Глагол «ложить» без приставки не употребляется. Верно — «класть».' }
         ];
 
+        /* Данные для модальной шпаргалки */
+        const CHEATSHEET_DATA = [
+            { right: 'надел пальто', wrong: 'одел пальто' },
+            { right: 'их команда', wrong: 'ихняя команда' },
+            { right: 'согласно расписанию', wrong: 'согласно расписания' },
+            { right: 'оплатить проезд', wrong: 'оплатить за проезд' },
+            { right: 'скучаю по родным', wrong: 'скучаю за родными' },
+            { right: 'класть на стол', wrong: 'ложить на стол' }
+        ];
+
         const LEVELS_META = [
-            { id: 1, title: 'Новичок', desc: '10 вопросов с 4 вариантами на согласование слов.', icon: '🌱' },
-            { id: 2, title: 'Знаток', desc: '10 вопросов на речевые нормы и падежи.', icon: '⭐' },
-            { id: 3, title: 'Эксперт', desc: '9 заданий на правку и 1 мини-текст с самопроверкой.', icon: '🏆' }
+            { id: 1, title: 'Новичок', desc: '10 вопросов на согласование слов (род, число, падеж).' },
+            { id: 2, title: 'Знаток', desc: '10 вопросов на речевые нормы и падежи.' },
+            { id: 3, title: 'Эксперт', desc: '9 заданий на правку и составление + 1 мини-текст.' }
         ];
 
         const QUESTIONS = {
@@ -815,6 +788,7 @@
             answers: { 1: {}, 2: {}, 3: {} }
         };
 
+        /* Звуки через Web Audio API */
         let audioCtx = null;
         function playSound(type) {
             if (!state.soundEnabled) return;
@@ -825,50 +799,49 @@
                 if (type === 'correct') {
                     [523.25, 659.25, 783.99].forEach((freq, i) => {
                         const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-                        o.type = 'sine'; o.frequency.setValueAtTime(freq, now + i * 0.06);
-                        g.gain.setValueAtTime(0.08, now + i * 0.06);
-                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.34);
+                        o.type = 'sine';
+                        o.frequency.setValueAtTime(freq, now + i * 0.06);
+                        g.gain.setValueAtTime(0.07, now + i * 0.06);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.32);
                         o.connect(g); g.connect(audioCtx.destination);
-                        o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.36);
+                        o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.34);
                     });
                 } else {
                     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-                    o.type = 'triangle'; o.frequency.setValueAtTime(220, now);
-                    o.frequency.exponentialRampToValueAtTime(155, now + 0.25);
-                    g.gain.setValueAtTime(0.1, now);
-                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    o.type = 'triangle';
+                    o.frequency.setValueAtTime(220, now);
+                    o.frequency.exponentialRampToValueAtTime(160, now + 0.24);
+                    g.gain.setValueAtTime(0.09, now);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
                     o.connect(g); g.connect(audioCtx.destination);
-                    o.start(now); o.stop(now + 0.3);
+                    o.start(now); o.stop(now + 0.28);
                 }
             } catch (e) {}
         }
+
         function toggleSound() {
             state.soundEnabled = !state.soundEnabled;
             document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
         }
 
+        /* 3D-анимация перелистывания страницы */
         function triggerPageFlip(targetEl, direction = 'forward') {
             if (!targetEl) return;
-            const spread = document.getElementById('notebookSpread');
-            const crease = document.getElementById('pageCreaseOverlay');
-
-            targetEl.classList.remove('page-flip-in', 'page-flip-back-in', 'animate-view');
-            if (crease) {
-                crease.classList.remove('active');
-                void crease.offsetWidth;
-                crease.classList.add('active');
+            const page = document.getElementById('notebookPage');
+            const shadow = document.getElementById('flipShadow');
+            targetEl.classList.remove('page-flip-in', 'page-flip-back-in');
+            if (shadow) {
+                shadow.classList.remove('active');
+                void shadow.offsetWidth;
+                shadow.classList.add('active');
             }
-            if (spread) {
-                spread.style.overflow = 'visible';
-            }
-
+            if (page) page.style.overflow = 'visible';
             void targetEl.offsetWidth;
             targetEl.classList.add(direction === 'backward' ? 'page-flip-back-in' : 'page-flip-in');
-
             window.clearTimeout(triggerPageFlip._timer);
             triggerPageFlip._timer = window.setTimeout(() => {
-                if (spread) spread.style.overflow = 'hidden';
-                if (crease) crease.classList.remove('active');
+                if (page) page.style.overflow = 'hidden';
+                if (shadow) shadow.classList.remove('active');
             }, 500);
         }
 
@@ -880,8 +853,13 @@
 
         function getLevelStats(id) {
             const list = state.answers[id];
-            return { total: QUESTIONS[id].length, done: Object.keys(list).length, score: Object.values(list).filter(a => a.correct).length };
+            return {
+                total: QUESTIONS[id].length,
+                done: Object.keys(list).length,
+                score: Object.values(list).filter(a => a.correct).length
+            };
         }
+
         function getTotalScore() { return getLevelStats(1).score + getLevelStats(2).score + getLevelStats(3).score; }
         function getTotalDone() { return getLevelStats(1).done + getLevelStats(2).done + getLevelStats(3).done; }
         function getActiveLevelId() {
@@ -894,14 +872,18 @@
                 const el = document.getElementById(v);
                 const isTarget = v === id;
                 el.classList.toggle('hidden', !isTarget);
-                if (isTarget) {
-                    triggerPageFlip(el, direction);
-                }
+                if (isTarget) triggerPageFlip(el, direction);
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        function goHome() { stopConfetti(); showView('homeView', 'backward'); updateHomeUI(); }
 
+        function goHome() {
+            stopConfetti();
+            showView('homeView', 'backward');
+            updateHomeUI();
+        }
+
+        /* Ловушка дня */
         function renderTrap() {
             const t = TRAPS_DATA[state.trapIndex];
             document.getElementById('trapWrong').textContent = t.wrong;
@@ -909,39 +891,49 @@
             document.getElementById('trapRule').textContent = t.rule;
             document.getElementById('trapCounter').textContent = `${state.trapIndex + 1} / ${TRAPS_DATA.length}`;
         }
-        function changeTrap(delta) {
-            state.trapIndex = (state.trapIndex + delta + TRAPS_DATA.length) % TRAPS_DATA.length;
+
+        function nextTrap() {
+            state.trapIndex = (state.trapIndex + 1) % TRAPS_DATA.length;
             renderTrap();
         }
+
+        /* Шпаргалка */
         function renderCheatsheet() {
-            document.getElementById('cheatsheetBody').innerHTML = TRAPS_DATA.map(t => `
+            document.getElementById('cheatsheetBody').innerHTML = CHEATSHEET_DATA.map(t => `
                 <tr>
-                    <td class="py-3 pr-3"><span class="handwriting text-3xl font-bold text-emerald-800 marker">${t.right}</span></td>
-                    <td class="py-3 pl-3"><span class="red-strike font-semibold text-base">${t.wrong}</span></td>
+                    <td class="py-3 pr-3"><span class="teacher-hand text-3xl font-bold text-emerald-800">${t.right}</span></td>
+                    <td class="py-3 pl-3"><span class="wrong-strike text-sm sm:text-base font-medium">${t.wrong}</span></td>
                 </tr>
             `).join('');
         }
         function openCheatsheet() { document.getElementById('cheatsheetModal').classList.remove('hidden'); }
         function closeCheatsheet() { document.getElementById('cheatsheetModal').classList.add('hidden'); }
 
+        /* Вход / смена ученика */
         function handleLogin(e) {
             e.preventDefault();
             const firstName = document.getElementById('firstNameInput').value.trim();
             const lastName = document.getElementById('lastNameInput').value.trim();
             const className = document.getElementById('classInput').value.trim();
             const err = document.getElementById('loginError');
-            if (!firstName || !lastName || !className) { err.classList.remove('hidden'); return; }
+            if (!firstName || !lastName || !className) {
+                err.classList.remove('hidden');
+                return;
+            }
             err.classList.add('hidden');
             state.student = { firstName, lastName, className };
             updateHomeUI();
         }
+
         function switchStudent() {
-            state.student = null; state.streak = 0;
+            state.student = null;
+            state.streak = 0;
             state.hintsUsed = { 1: false, 2: false };
             state.answers = { 1: {}, 2: {}, 3: {} };
             document.getElementById('studentForm').reset();
             updateHomeUI();
         }
+
         function restartAll() {
             stopConfetti();
             state.streak = 0;
@@ -956,10 +948,10 @@
             if (state.student) {
                 login.classList.add('hidden');
                 welcome.classList.remove('hidden');
-                document.getElementById('greetingTitle').textContent = `Привет, ${state.student.firstName} ${state.student.lastName} (${state.student.className})!`;
+                document.getElementById('greetingTitle').textContent = `Привет, ${state.student.firstName} ${state.student.lastName} · ${state.student.className}`;
                 document.getElementById('homeTotalScore').textContent = getTotalScore();
                 const done = getTotalDone();
-                document.getElementById('mainStartBtn').textContent = done === 0 ? 'Начать →' : (done === 30 ? 'Открыть итог' : 'Продолжить →');
+                document.getElementById('mainStartBtn').textContent = done === 0 ? 'Начать' : (done === 30 ? 'Открыть итог' : 'Продолжить');
                 document.getElementById('viewCertificateBtn').classList.toggle('hidden', done === 0);
             } else {
                 login.classList.remove('hidden');
@@ -968,43 +960,68 @@
             renderLevelsGrid();
         }
 
+        /* Маршрут из 4 карточек (строго последовательный) */
         function renderLevelsGrid() {
             const activeId = getActiveLevelId();
-            document.getElementById('levelsGrid').innerHTML = LEVELS_META.map(lvl => {
+            const levelCards = LEVELS_META.map(lvl => {
                 const s = getLevelStats(lvl.id);
                 const isDone = s.done === s.total;
                 const isCurrent = state.student && lvl.id === activeId && !isDone;
                 const isLocked = !state.student || (lvl.id > activeId && !isDone);
 
-                let cls = 'locked', badge = 'Закрыт', bCls = 'bg-slate-100 text-slate-500', btn = '';
+                let cls = 'locked', status = '🔒 Закрыто', statusCls = 'text-slate-400', btn = '';
                 if (isDone) {
-                    cls = 'done'; badge = `✓ ${s.score}/${s.total}`; bCls = 'bg-emerald-100 text-emerald-800';
+                    cls = 'done';
+                    status = `✓ ${s.score}/${s.total}`;
+                    statusCls = 'text-emerald-700';
                 } else if (isCurrent) {
-                    cls = 'active'; badge = s.done > 0 ? `${s.done}/${s.total}` : 'Открыт'; bCls = 'bg-yellow-200 text-amber-950';
-                    btn = `<button onclick="startLevel(${lvl.id})" class="btn-primary px-3.5 py-1.5 text-xs shrink-0">${s.done > 0 ? 'Продолжить' : 'Начать'}</button>`;
+                    cls = 'active';
+                    status = s.done > 0 ? `Пройдено ${s.done}/${s.total}` : 'Текущий';
+                    statusCls = 'text-[#1b365d]';
+                    btn = `<button onclick="startLevel(${lvl.id})" class="btn-ink w-full px-3 py-2 text-xs">${s.done > 0 ? 'Продолжить →' : 'Начать →'}</button>`;
                 }
 
                 return `
-                    <div class="stage-card ${cls} p-3.5 flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="text-2xl shrink-0">${isLocked ? '🔒' : lvl.icon}</span>
-                            <div class="min-w-0">
-                                <div class="font-extrabold text-[#1b3b73] text-sm truncate">${lvl.id}. «${lvl.title}»</div>
-                                <div class="text-xs text-slate-600 leading-snug">${lvl.desc}</div>
+                    <div class="route-card ${cls}">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs font-semibold">
+                                <span class="text-slate-400">Шаг ${lvl.id}</span>
+                                <span class="${statusCls}">${status}</span>
                             </div>
+                            <div class="font-bold text-[#1b365d] text-base">${lvl.id}. «${lvl.title}»</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">${lvl.desc}</p>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${bCls}">${badge}</span>
-                            ${btn}
-                        </div>
+                        ${btn}
                     </div>
                 `;
             }).join('');
+
+            const allDone = getTotalDone() === 30;
+            const certCard = `
+                <div class="route-card ${allDone ? 'done' : 'locked'}">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-semibold">
+                            <span class="text-slate-400">Шаг 4</span>
+                            <span class="${allDone ? 'text-emerald-700' : 'text-slate-400'}">${allDone ? '✓ Доступен' : '🔒 Финал'}</span>
+                        </div>
+                        <div class="font-bold text-[#1b365d] text-base">Сертификат</div>
+                        <p class="text-xs text-slate-600 leading-relaxed">Оценка, конфетти из букв и именной PDF-бланк.</p>
+                    </div>
+                    ${allDone ? `<button onclick="openFinalView()" class="btn-ink w-full px-3 py-2 text-xs">Открыть →</button>` : ''}
+                </div>
+            `;
+
+            document.getElementById('levelsGrid').innerHTML = levelCards + certCard;
         }
 
         function startNextAvailableLevel() {
             if (!state.student) return;
-            for (let id = 1; id <= 3; id++) if (getLevelStats(id).done < QUESTIONS[id].length) { startLevel(id); return; }
+            for (let id = 1; id <= 3; id++) {
+                if (getLevelStats(id).done < QUESTIONS[id].length) {
+                    startLevel(id);
+                    return;
+                }
+            }
             openFinalView();
         }
 
@@ -1028,13 +1045,13 @@
         }
 
         function renderQuestion(animateSheet = true) {
-            const lvl = state.currentLevel, idx = state.currentQuestionIndex;
+            const lvl = state.currentLevel;
+            const idx = state.currentQuestionIndex;
             const meta = LEVELS_META.find(m => m.id === lvl);
-            const qList = QUESTIONS[lvl], q = qList[idx];
+            const qList = QUESTIONS[lvl];
+            const q = qList[idx];
 
-            if (animateSheet) {
-                triggerPageFlip(document.getElementById('questionSheet'), 'forward');
-            }
+            if (animateSheet) triggerPageFlip(document.getElementById('questionSheet'), 'forward');
 
             document.getElementById('gameLevelTitle').textContent = `${lvl}. «${meta.title}»`;
             document.getElementById('gameScore').textContent = getTotalScore();
@@ -1054,18 +1071,19 @@
 
             if (lvl === 1 || lvl === 2) {
                 document.getElementById('taskBadge').textContent = 'Выбери верный ответ';
-                optBox.classList.remove('hidden'); expBox.classList.add('hidden');
+                optBox.classList.remove('hidden');
+                expBox.classList.add('hidden');
                 hintBtn.classList.toggle('hidden', state.hintsUsed[lvl]);
                 optBox.innerHTML = shuffle(q.options).map((opt, i) => `
                     <button type="button" data-option="${opt.replace(/"/g, '&quot;')}" onclick="selectOption(this)"
-                        class="option-btn text-left p-4 font-semibold text-slate-800 text-base">
-                        <span class="inline-block w-6 h-6 rounded-md bg-blue-50 text-[#1b3b73] text-xs font-bold text-center leading-6 mr-2">${i + 1}</span>
-                        ${opt}
+                        class="option-btn text-left p-4 font-medium text-[#1b365d] text-sm sm:text-base">
+                        <span class="inline-block text-xs font-bold text-slate-400 mr-2">${i + 1}.</span>${opt}
                     </button>
                 `).join('');
             } else {
                 document.getElementById('taskBadge').textContent = idx === 9 ? 'Мини-текст с самопроверкой' : 'Исправь или составь предложение';
-                optBox.classList.add('hidden'); hintBtn.classList.add('hidden');
+                optBox.classList.add('hidden');
+                hintBtn.classList.add('hidden');
                 expBox.classList.remove('hidden');
                 document.getElementById('expertInput').value = '';
                 document.getElementById('expertInput').disabled = false;
@@ -1081,7 +1099,8 @@
             const q = QUESTIONS[lvl][state.currentQuestionIndex];
             const btns = Array.from(document.querySelectorAll('#optionsContainer .option-btn'));
             shuffle(btns.filter(b => b.getAttribute('data-option') !== q.answer)).slice(0, 2).forEach(b => {
-                b.disabled = true; b.classList.add('opacity-25', 'line-through');
+                b.disabled = true;
+                b.classList.add('opacity-25', 'line-through');
             });
             state.hintsUsed[lvl] = true;
             document.getElementById('hint5050Btn').classList.add('hidden');
@@ -1107,6 +1126,7 @@
             document.getElementById('expertCheckAction').classList.add('hidden');
             document.getElementById('expertSelfGrade').classList.remove('hidden');
         }
+
         function gradeExpert(ok) {
             const lvl = state.currentLevel, idx = state.currentQuestionIndex, q = QUESTIONS[lvl][idx];
             document.getElementById('expertInput').disabled = true;
@@ -1123,13 +1143,13 @@
             document.getElementById('gameStreak').textContent = state.streak;
 
             const box = document.getElementById('feedbackBox');
-            box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-red-50', 'border-red-300');
+            box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-red-50', 'border-red-200');
             if (ok) {
-                box.classList.add('bg-emerald-50', 'border-emerald-300');
-                document.getElementById('feedbackTitle').innerHTML = '<span class="text-emerald-800">✅ Верно! +1 балл</span>';
+                box.classList.add('bg-emerald-50', 'border-emerald-200');
+                document.getElementById('feedbackTitle').innerHTML = '<span class="text-emerald-800">Верно! +1 балл</span>';
             } else {
-                box.classList.add('bg-red-50', 'border-red-300');
-                document.getElementById('feedbackTitle').innerHTML = '<span class="text-red-700">❌ Ошибка. Запомни правило:</span>';
+                box.classList.add('bg-red-50', 'border-red-200');
+                document.getElementById('feedbackTitle').innerHTML = '<span class="text-red-700">Ошибка. Запомни правило:</span>';
             }
             document.getElementById('feedbackCorrectWord').textContent = display;
             document.getElementById('feedbackRule').textContent = rule;
@@ -1156,14 +1176,16 @@
             const s = getLevelStats(lvl);
             const cur = LEVELS_META.find(m => m.id === lvl);
             const nxt = LEVELS_META.find(m => m.id === lvl + 1);
-            document.getElementById('lvlDoneIcon').textContent = cur.icon;
             document.getElementById('lvlDoneTitle').textContent = `${lvl} уровень «${cur.title}» завершён!`;
-            document.getElementById('lvlDoneSubtitle').textContent = `Теперь можно перейти к ${lvl + 1} уровню («${nxt.title}»).`;
+            document.getElementById('lvlDoneSubtitle').textContent = `Хорошая работа! Теперь открой следующий этап — ${lvl + 1} уровень («${nxt.title}»).`;
             document.getElementById('lvlDoneScore').textContent = `${s.score} / ${s.total}`;
             document.getElementById('lvlDoneTotal').textContent = `${getTotalScore()} / 30`;
-            document.getElementById('lvlNextBtn').textContent = `Перейти ко ${lvl + 1} уровню («${nxt.title}») →`.replace('ко 3', 'к 3');
+            document.getElementById('lvlNextBtn').textContent = lvl === 1
+                ? 'Перейти ко 2 уровню («Знаток») →'
+                : 'Перейти к 3 уровню («Эксперт») →';
             showView('levelCompleteView', 'forward');
         }
+
         function proceedAfterLevel() {
             const next = state.currentLevel + 1;
             if (next <= 3) startLevel(next); else openFinalView();
@@ -1198,17 +1220,22 @@
             if (score >= 21) startConfetti(); else stopConfetti();
         }
 
+        /* Конфетти из русских букв */
         let confettiId = null;
         function startConfetti() {
             stopConfetti();
             const c = document.getElementById('confettiCanvas'), ctx = c.getContext('2d');
-            c.width = window.innerWidth; c.height = window.innerHeight;
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
             const letters = ['А','Б','В','Г','Д','Е','Ё','Ж','З','К','Л','М','Н','О','П','Р','С','Т','Я'];
-            const colors = ['#1b3b73','#dc2626','#15803d','#d97706','#7c3aed'];
+            const colors = ['#1b365d', '#dc2626', '#15803d', '#2563eb', '#475569'];
             const ps = Array.from({ length: 70 }, () => ({
-                x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.5,
-                vx: -1 + Math.random() * 2, vy: 2 + Math.random() * 3,
-                r: Math.random() * 6, vr: -0.05 + Math.random() * 0.1,
+                x: Math.random() * c.width,
+                y: -20 - Math.random() * c.height * 0.5,
+                vx: -1 + Math.random() * 2,
+                vy: 2 + Math.random() * 3,
+                r: Math.random() * 6,
+                vr: -0.04 + Math.random() * 0.08,
                 s: 18 + Math.random() * 14,
                 l: letters[Math.floor(Math.random() * letters.length)],
                 col: colors[Math.floor(Math.random() * colors.length)]
@@ -1216,17 +1243,24 @@
             function draw() {
                 ctx.clearRect(0, 0, c.width, c.height);
                 ps.forEach(p => {
-                    p.x += p.vx; p.y += p.vy; p.r += p.vr;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.r += p.vr;
                     if (p.y > c.height + 30) { p.y = -20; p.x = Math.random() * c.width; }
-                    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
-                    ctx.fillStyle = p.col; ctx.font = `bold ${p.s}px Caveat, Onest, sans-serif`;
-                    ctx.fillText(p.l, 0, 0); ctx.restore();
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.r);
+                    ctx.fillStyle = p.col;
+                    ctx.font = `bold ${p.s}px Caveat, Inter, sans-serif`;
+                    ctx.fillText(p.l, 0, 0);
+                    ctx.restore();
                 });
                 confettiId = requestAnimationFrame(draw);
             }
             draw();
             setTimeout(stopConfetti, 6500);
         }
+
         function stopConfetti() {
             if (confettiId) { cancelAnimationFrame(confettiId); confettiId = null; }
             const c = document.getElementById('confettiCanvas');
@@ -1236,20 +1270,22 @@
         async function downloadCertificatePDF() {
             const btn = document.getElementById('pdfBtn');
             const prev = btn.textContent;
-            btn.textContent = 'Сохранение...'; btn.disabled = true;
+            btn.textContent = 'Сохранение...';
+            btn.disabled = true;
             try {
                 const name = state.student ? `${state.student.lastName}_${state.student.firstName}` : 'student';
                 await html2pdf().set({
                     margin: 10,
                     filename: `GramLab_Сертификат_${name}.pdf`,
                     image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: { scale: 2, backgroundColor: '#fffdf5' },
+                    html2canvas: { scale: 2, backgroundColor: '#fcfdff' },
                     jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
                 }).from(document.getElementById('certificate')).save();
             } catch (e) {
                 window.print();
             } finally {
-                btn.textContent = prev; btn.disabled = false;
+                btn.textContent = prev;
+                btn.disabled = false;
             }
         }
     </script>
