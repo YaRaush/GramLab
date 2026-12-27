@@ -4,49 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GramLab — игра по грамотной речи</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg1:#ffe3f1;--bg2:#d9ecff;--card:#fff;--ink:#27174d;--ok:#b9f6c5;--no:#ffc4c4;--c:#7b3ff2}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg1:#2a1247;--bg2:#0c2b4a;--card:#241c45;--ink:#f4efff;--ok:#17592f;--no:#76232d}}
+:root{color-scheme:light;--desk:#dfe4ee;--paper:#fffefa;--grid:#d9e6f5;--ink:#1d2a6d;--red:#e5484d;--ok:#d4f7d0;--no:#ffd9d9;--c:#2f4bd8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--desk:#0f1a17;--paper:#1d3a32;--grid:#2b4d43;--ink:#f1f5e9;--red:#ff8a80;--ok:#2d6a3f;--no:#7a3232;--c:#ffd866}}
+body[data-lv="0"]{--c:#14805a}body[data-lv="1"]{--c:#2f4bd8}body[data-lv="2"]{--c:#b0307a}
+@media(prefers-color-scheme:dark){body[data-lv]{--c:#ffd866}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(135deg,var(--bg1),var(--bg2)) fixed;color:var(--ink);font:18px/1.5 "Trebuchet MS",Verdana,sans-serif}
-body[data-lv="0"]{--c:#0a8f55}body[data-lv="1"]{--c:#1667d9}body[data-lv="2"]{--c:#c92a7a}
-main{max-width:640px;margin:auto;padding:20px}
-h1{font-size:clamp(48px,14vw,76px);margin:8px 0;text-align:center;background:linear-gradient(90deg,#ff3d81,#ff9f1c,#2ec4b6,#7b3ff2);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{text-align:center;font-weight:bold}
-h2{font-size:21px;white-space:pre-line;background:var(--card);border-radius:18px;border-top:10px solid var(--c);padding:18px;box-shadow:0 6px 0 #0002}
-button,textarea{font:inherit;color:inherit;width:100%;border:3px solid var(--c);border-radius:16px;background:var(--card);padding:12px 16px;margin:7px 0}
-button{text-align:left;cursor:pointer;box-shadow:0 5px 0 #0002;transition:transform .15s}
-button:hover:enabled{transform:scale(1.03)}
-button:disabled{cursor:default}
-.opt:nth-of-type(4n+1){border-color:#ff3d81}.opt:nth-of-type(4n+2){border-color:#ff9f1c}.opt:nth-of-type(4n+3){border-color:#14a89a}.opt:nth-of-type(4n){border-color:#7b3ff2}
-.lvl{color:#fff;border:0;font-size:22px;font-weight:bold;padding:22px;text-shadow:0 1px 3px #0007}
-.l0{background:linear-gradient(90deg,#0a8f55,#4cbf3a)}.l1{background:linear-gradient(90deg,#1667d9,#7b3ff2)}.l2{background:linear-gradient(90deg,#c92a7a,#f0621f)}
-button.go{background:var(--c);color:#fff;text-align:center;font-weight:bold}
+body{margin:0;background:var(--desk);color:var(--ink);font:500 18px/1.55 Nunito,"Trebuchet MS",sans-serif}
+main{position:relative;max-width:min(680px,calc(100% - 20px));min-height:calc(100vh - 32px);margin:16px auto;padding:24px 22px 40px 58px;border-radius:6px 18px 18px 6px;background:linear-gradient(90deg,transparent 43px,var(--red) 43px 45px,transparent 45px),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/26px 26px,var(--paper);box-shadow:0 2px 4px #0002,0 24px 50px #0003,6px 6px 0 -1px var(--paper),7px 7px 3px #0002}
+main::before{content:"";position:absolute;left:12px;top:20px;bottom:20px;width:18px;background:radial-gradient(circle,var(--desk) 7px,#0003 8px,transparent 9px) 0 0/18px 52px}
+h1,h2{font-family:Caveat,"Segoe Print",cursive;line-height:1.15;text-align:center}
+h1{font-size:clamp(58px,15vw,96px);margin:6px 0 0;text-decoration:underline wavy var(--red) 3px;text-underline-offset:8px}
+h2{font-size:31px;white-space:pre-line;margin:20px 0}
+p{text-align:center;font-weight:800}
+button,input[type=text],textarea{font:inherit;color:inherit;width:100%;background:var(--paper);border:2px solid var(--ink);border-radius:14px 10px 16px 9px;padding:12px 16px;margin:7px 0}
+button{cursor:pointer;text-align:left;box-shadow:3px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+button:hover:enabled{transform:translate(-1px,-2px);box-shadow:5px 7px 0 var(--ink)}
+button:active:enabled{transform:translate(3px,4px);box-shadow:none}
+button:disabled{cursor:default;box-shadow:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+textarea{font:700 25px/34px Caveat,"Segoe Print",cursive;background:repeating-linear-gradient(var(--paper) 0 33px,var(--grid) 33px 34px);background-attachment:local}
+.opt::before{content:attr(data-k);display:inline-block;min-width:34px;margin-right:12px;text-align:center;font:700 28px/1 Caveat,cursive;color:var(--red)}
+button.go,.lvl{background:var(--c);color:var(--paper);text-align:center;font-weight:800}
+.lvl{font:700 34px/1.3 Caveat,"Segoe Print",cursive;padding:16px}
 button.ok,.ok{background:var(--ok)}
 button.no,.no{background:var(--no)}
-.box{border-radius:16px;padding:12px 16px;margin:10px 0;font-weight:bold}
-.bar{height:16px;background:var(--card);border-radius:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff3d81,#ffca0a)}
-.stars{color:#ffb000;font-size:72px;text-align:center}
-.conf{position:fixed;top:-20px;width:10px;height:16px;pointer-events:none;animation:fall 3s linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media(prefers-reduced-motion:reduce){.conf{display:none}button{transition:none}}
+button.no{text-decoration:line-through var(--red) 2px}
+.box{padding:12px 16px;margin:14px 0;border-left:6px solid var(--red);font:700 25px/1.3 Caveat,"Segoe Print",cursive;animation:pop .3s}
+.rules{white-space:pre-line;background:#ffe66d;color:#2b2a18;padding:18px;margin:18px 4px;transform:rotate(-.7deg);box-shadow:0 8px 16px #0003}
+.road{display:flex;gap:5px}
+.road i{flex:1;height:14px;border:2px solid var(--ink);border-radius:4px}
+.road .done{background:var(--c)}.road .now{background:#ffe66d}
+.mark{width:150px;height:135px;margin:14px auto;display:grid;place-items:center;font:700 100px/1 Caveat,cursive;color:var(--red);border:4px solid var(--red);border-radius:50% 46% 52% 44%;transform:rotate(-8deg);animation:pop .5s}
+.dl{display:block;text-align:center;font-weight:800;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:12px;margin:8px 0;box-shadow:3px 4px 0 var(--ink)}
+.conf{position:fixed;top:-40px;font:700 34px Caveat,cursive;font-style:normal;pointer-events:none;animation:fall 3s linear forwards}
 label{display:block}
-.road{text-align:center;font-size:20px;white-space:nowrap}
-@media(max-width:420px){.road{font-size:15px}}
-.rules{white-space:pre-line;background:var(--card);border:3px dashed var(--c);border-radius:16px;padding:12px 16px;margin:12px 0}
-body{font-family:Nunito,"Trebuchet MS",sans-serif}
-main{background:color-mix(in srgb,var(--card) 65%,transparent);border-radius:28px;margin:16px auto;max-width:min(660px,calc(100% - 20px));padding:18px;box-shadow:0 12px 40px #0003}
-.lvl{white-space:pre-line;text-align:center;border-radius:22px;border-bottom:7px solid #0004}
-h2{text-align:center}
-.opt::before{content:attr(data-k);display:inline-block;width:34px;height:34px;line-height:34px;margin-right:12px;text-align:center;border-radius:50%;background:var(--c);color:#fff;font-weight:800}
-.box{animation:pop .3s}
-@keyframes pop{from{transform:scale(.9)}}
-@media(prefers-reduced-motion:reduce){.box{animation:none}}
-.dl{display:block;text-align:center;font-weight:800;color:var(--ink);background:var(--card);border:3px solid var(--c);border-radius:16px;padding:12px;margin:8px 0}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}*{animation:none!important;transition:none!important}}
 #print{display:none}
-@media print{@page{size:A4 landscape;margin:0}body{background:none;min-height:0;margin:0}body>*{display:none!important}body>#print{display:block!important;width:100%;max-height:100vh;object-fit:contain}}
+@media print{@page{size:A4 landscape;margin:0}body{background:none;margin:0}body>*{display:none!important}body>#print{display:block!important;width:100%;max-height:100vh;object-fit:contain}}
 </style>
 </head>
 <body>
@@ -88,34 +86,47 @@ const L3=[
 ["Исправь ошибки в тексте.","Вчера мы с друзьями посетили библиотеку. Там находилось много интересных книг. Каждый из нас выбрали произведение для чтения. После посещения библиотеки мы поделились своими впечатлениями друг с другом.","Вчера мы с друзьями посетили библиотеку. Там находилось много интересных книг. Каждый из нас выбрал произведение для чтения. После посещения библиотеки мы поделились своими впечатлениями друг с другом","Каждый из нас выбрал."],
 ["Напиши 4–5 предложений на тему «Почему важно говорить грамотно». Используй не меньше двух прилагательных и двух глаголов.","",null,""]];
 const LEVELS=[["Новичок",L1],["Знаток",L2],["Эксперт",L3]];
-const app=document.getElementById("app"),best=[null,null,null];
+const app=document.getElementById("app");
 let lv,n,score,streak,half,sound;
-function start(){n=0;score=0;streak=0;half=true;show()}
+function start(){lv=0;n=0;score=0;streak=0;half=true;show()}
 function beep(notes){try{sound=sound||new AudioContext();notes.forEach((f,i)=>{const o=sound.createOscillator(),g=sound.createGain(),t=sound.currentTime+i*.12;o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(sound.destination);o.start(t);o.stop(t+.11)})}catch(e){}}
-function status(){app.querySelector("p").textContent=`Вопрос ${n+1} из 10   ⭐ ${score}`+(streak>1?`   🔥 ${streak}`:"")}
+function status(){app.querySelector("p").textContent=`Уровень ${lv+1} «${LEVELS[lv][0]}». Вопрос ${lv*10+n+1} из 30   ⭐ ${score}`+(streak>1?`   🔥 ${streak}`:"")}
 function el(tag,text,cls,parent=app){const e=document.createElement(tag);e.textContent=text||"";if(cls)e.className=cls;parent.append(e);return e}
 function btn(text,fn,cls,parent){const b=el("button",text,cls,parent);b.onclick=fn;return b}
 const clean=s=>s.toLowerCase().replace(/ё/g,"е").replace(/[^а-яa-z0-9]+/g," ").trim();
+let user=null; // демо-регистрация: данные живут только пока открыта страница
 function menu(){
-app.innerHTML="";delete document.body.dataset.lv;el("h1","GramLab");el("p","Учись. Практикуйся. Говори грамотно!");
+app.innerHTML="";delete document.body.dataset.lv;el("h1","GramLab");el("p","✏️ 📓 📐");el("p","Учись. Практикуйся. Говори грамотно!");
+if(!user){
+el("p","📝 Регистрация (демо)");
+const field=(label,max)=>{const i=el("input");i.type="text";i.placeholder=i.ariaLabel=label;i.maxLength=max;return i};
+const name=field("Имя и фамилия",40),cls=field("Класс, например 8А",5),msg=el("p");
+btn("Зарегистрироваться",()=>{
+if(!name.value.trim()||!cls.value.trim()){msg.textContent="Заполни оба поля.";return}
+user={name:name.value.trim(),cls:cls.value.trim()};menu()},"go");
+return;
+}
+el("p",`👋 Привет, ${user.name}! (${user.cls})`);
 el("div",`📖 Как играть
-1. Выбери уровень. В каждом 10 заданий.
-2. Прочитай задание и ответь. За правильный ответ дают ⭐.
-3. После ответа прочитай объяснение и нажми «Дальше».
-4. Подсказку 50:50 ✂️ можно взять один раз за уровень.`,"rules");
-LEVELS.forEach(([name],i)=>btn(`${["🌱","🚀","👑"][i]} Уровень ${i+1}. ${name}\n${["Разминка: выбери ответ","Ловушки русского языка","Пиши и исправляй сам"][i]}`+(best[i]===null?"":` — лучший результат ${best[i]} из 10`),()=>{lv=i;start()},"lvl l"+i));
+1. Нажми «Начать прохождение».
+2. Пройди подряд 3 уровня, всего 30 заданий.
+3. За правильный ответ дают ⭐. После ответа прочитай объяснение.
+4. Подсказку 50:50 ✂️ можно взять один раз за уровень.
+5. В конце получи сертификат.`,"rules");
+btn("▶️ Начать прохождение",start,"lvl l1");
+btn("Сменить ученика",()=>{user=null;menu()});
 }
 function head(){
 app.innerHTML="";document.body.dataset.lv=lv;btn("🏠 В меню",menu);
 el("p");status();
-el("div","⭐".repeat(n)+"🦉"+"▫️".repeat(9-n)+"🏆","road");
+const road=el("div","","road");for(let i=0;i<10;i++)el("i","",i<n?"done":i===n?"now":"",road);
 }
 function result(good,text){
 if(good){score++;streak++;beep([523,659,784]);if(streak>2)text=`🔥 Серия ${streak}! `+text}
 else{streak=0;beep([220,165])}
 status();
 const box=el("div",text,"box "+(good?"ok":"no"));
-const next=btn(n<9?"Дальше":"Показать результат",()=>{n++;n<10?show():finish()},"go");
+const next=btn(n<9?"Дальше":lv<2?`Перейти на уровень ${lv+2} «${LEVELS[lv+1][0]}»`:"Показать результат",()=>{if(n<9){n++;show()}else if(lv<2){lv++;n=0;half=true;show()}else finish()},"go");
 box.scrollIntoView({block:"nearest"});return next;
 }
 function show(){
@@ -174,30 +185,30 @@ add("xref\n0 6\n0000000000 65535 f \n"+at.map(o=>String(o).padStart(10,"0")+" 00
 return new Blob(parts,{type:"application/pdf"});
 }
 function certificate(){
-const level=LEVELS[lv][0],points=score,num=lv+1;
-el("p","🎓 Напиши имя и фамилию, чтобы получить сертификат");
-const name=el("textarea");name.rows=1;name.maxLength=40;name.setAttribute("aria-label","Имя и фамилия");
+const points=score,who=user.name;
 const out=el("div");
-btn("Получить сертификат",()=>{
-const who=name.value.trim();if(!who){name.focus();return}
+btn("🎓 Получить сертификат",()=>{
 out.innerHTML="";
 const c=document.createElement("canvas");c.width=1400;c.height=990;const x=c.getContext("2d");
-x.fillStyle="#fffdf5";x.fillRect(0,0,1400,990);
-x.lineWidth=24;x.strokeStyle=["#0a8f55","#1667d9","#c92a7a"][num-1];x.strokeRect(30,30,1340,930);
+x.fillStyle="#fffefa";x.fillRect(0,0,1400,990);
+x.fillStyle="#e3edf9";for(let i=0;i<1400;i+=40){x.fillRect(i,0,2,990);x.fillRect(0,i,1400,2)}
+x.fillStyle="#e5484d";x.fillRect(125,0,4,990);
+x.lineWidth=24;x.strokeStyle="#1667d9";x.strokeRect(30,30,1340,930);
 x.lineWidth=4;x.strokeStyle="#e0a800";x.strokeRect(65,65,1270,860);
 x.textAlign="center";
 const t=(text,y,size,color="#27174d")=>{x.fillStyle=color;x.font=`bold ${size}px Georgia,serif`;x.fillText(text,700,y,1180)};
 t("СЕРТИФИКАТ",200,96,x.strokeStyle);
 t("настоящим подтверждается, что",280,34);
-t(who,390,70);
-t(`прошёл(а) уровень ${num} «${level}» игры GramLab`,490,38);
-t(`Результат: ${points} из 10`,560,44);
+x.font="bold 100px Caveat,cursive";x.fillStyle="#2f4bd8";x.fillText(who,700,400,1100);
+t(`прошёл(а) все три уровня игры GramLab`,490,38);
+t(`Результат: ${points} из 30`,560,44);
+t(`Класс: ${user.cls}`,640,36);
 x.textAlign="left";x.font="30px Georgia,serif";
 x.fillText(`Дата: ${new Date().toLocaleDateString("ru-RU")}`,150,850);
 x.fillText("Учитель: ______________",850,850);
 const url=c.toDataURL("image/png");
 const img=el("img","",null,out);img.src=url;img.alt="Сертификат";img.style.width="100%";
-const a=el("a","⬇️ Скачать сертификат (PDF)","dl",out);a.href=URL.createObjectURL(pdf(c));a.download=`sertifikat-${num}.pdf`;
+const a=el("a","⬇️ Скачать сертификат (PDF)","dl",out);a.href=URL.createObjectURL(pdf(c));a.download=`sertifikat-gramlab.pdf`;
 btn("🖨️ Распечатать сертификат",()=>{
 let p=document.getElementById("print");
 if(!p){p=el("img","",null,document.body);p.id="print";p.alt="Сертификат"}
@@ -206,15 +217,14 @@ p.onload=()=>window.print();p.src="";p.src=url;
 },"go");
 }
 function finish(){
-app.innerHTML="";best[lv]=Math.max(best[lv]||0,score);
-el("h1",`${score} из 10`);
-if(score>6)for(let i=0;i<60;i++){const c=el("i","","conf",document.body);c.style.cssText=`left:${Math.random()*100}vw;background:hsl(${i*47},90%,55%);animation-delay:${Math.random()}s`;c.onanimationend=()=>c.remove()}
-el("div",score>8?"★★★":score>6?"★★☆":score>4?"★☆☆":"☆☆☆","stars");
-el("p",score>8?"Отлично!":score>6?"Хороший результат!":"Повтори правила и попробуй ещё раз.");
+app.innerHTML="";
+el("h1",`${score} из 30`);
+el("div",score>26?"5":score>20?"4":score>14?"3":"✓","mark");
+el("p",score>26?"Отлично!":score>20?"Хороший результат!":"Ты прошёл все уровни! Повтори правила.");
+if(score>20)for(let i=0;i<60;i++){const c=el("i","АБВЖЁЙФЩЫЭЮЯ"[i%12],"conf",document.body);c.style.cssText=`left:${Math.random()*100}vw;color:hsl(${i*47},80%,50%);animation-delay:${Math.random()}s`;c.onanimationend=()=>c.remove()}
 certificate();
-btn("Пройти уровень ещё раз",()=>{start()});
-if(lv<2)btn("Следующий уровень",()=>{lv++;start()},"go");
-btn("В меню",menu);
+btn("Пройти ещё раз",start);
+btn("🏠 В меню",menu);
 }
 menu();
 </script>
