@@ -6,23 +6,31 @@
     <title>GramLab — лаборатория грамотной речи</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter (интерфейс), Caveat и Marck Script (учительский почерк) -->
+    <!-- Google Fonts: Montserrat (основной стиль Kahoot!) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Marck+Script&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- html2pdf.js для скачивания сертификата в PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <style>
         :root {
-            --desk: #f1f5f9;
-            --paper: #fcfdff;
-            --grid: #e6eef8;
-            --margin-red: #dc6b6b;
-            --ink: #1b365d;
-            --ink-muted: #475569;
-            --pen-red: #dc2626;
-            --pen-green: #15803d;
+            --brand-indigo: #312e81;
+            --brand-indigo-dark: #1e1b4b;
+            --brand-accent: #6366f1;
+            --ans-rose: #e11d48;
+            --ans-rose-light: #f43f5e;
+            --ans-rose-dark: #9f1239;
+            --ans-sky: #0284c7;
+            --ans-sky-light: #0ea5e9;
+            --ans-sky-dark: #075985;
+            --ans-amber: #d97706;
+            --ans-amber-light: #f59e0b;
+            --ans-amber-dark: #92400e;
+            --ans-emerald: #059669;
+            --ans-emerald-light: #10b981;
+            --ans-emerald-dark: #065f46;
+            --ink: #0f172a;
         }
 
         * {
@@ -37,154 +45,242 @@
         }
 
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            color: var(--ink);
-            background-color: var(--desk);
+            font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #3730a3 100%);
+            color: #ffffff;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
 
-        /* Минималистичная шапка */
-        .site-header {
-            background-color: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        /* Декоративный фон: мягкие световые пятна и едва заметная точечная сетка */
+        .bg-shapes {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(80px);
+            opacity: 0.45;
+        }
+
+        .glow-1 {
+            width: 380px;
+            height: 380px;
+            background: #0ea5e9;
+            top: -120px;
+            left: -80px;
+        }
+
+        .glow-2 {
+            width: 360px;
+            height: 360px;
+            background: #f43f5e;
+            bottom: -120px;
+            right: -60px;
+            opacity: 0.3;
+        }
+
+        .glow-3 {
+            width: 300px;
+            height: 300px;
+            background: #818cf8;
+            top: 38%;
+            left: 55%;
+            opacity: 0.25;
+        }
+
+        /* Шапка */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background-color: rgba(30, 27, 75, 0.78);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         }
 
         .logo-box {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background-color: var(--ink);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f43f5e, #f59e0b);
             color: #ffffff;
-            font-weight: 800;
-            font-size: 1.25rem;
+            font-weight: 900;
+            font-size: 1.45rem;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
             flex-shrink: 0;
         }
 
-        /* Контейнер тетрадного листа */
-        .notebook-stage {
-            width: 100%;
-            max-width: 1040px;
-            margin: 24px auto 20px;
-            padding: 0 12px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            perspective: 1800px;
-        }
-
-        @media (min-width: 768px) {
-            .notebook-stage {
-                margin: 32px auto 24px;
-                padding: 0 24px;
-            }
-        }
-
-        /* Чистый тетрадный лист в тонкую голубую клетку с одним красным полем */
-        .notebook-page {
-            position: relative;
-            background-color: var(--paper);
-            background-image:
-                linear-gradient(to right, var(--grid) 1px, transparent 1px),
-                linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-            background-size: 20px 20px;
-            border: 1px solid #cbd5e1;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(27, 54, 93, 0.07), 0 1px 3px rgba(27, 54, 93, 0.05);
-            overflow: hidden;
-            flex: 1;
-            transform-style: preserve-3d;
-        }
-
-        /* Одно тонкое красное поле слева */
-        .page-content {
-            position: relative;
-            padding: 24px 18px 28px;
-        }
-
-        @media (min-width: 768px) {
-            .notebook-page::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                left: 52px;
-                width: 1.5px;
-                background-color: var(--margin-red);
-                pointer-events: none;
-                z-index: 2;
-            }
-            .page-content {
-                padding: 40px 44px 44px 80px;
-            }
-        }
-
-        /* Учительский рукописный шрифт — ТОЛЬКО для образцов, оценок и подписи */
-        .teacher-hand {
-            font-family: 'Caveat', 'Marck Script', cursive;
-            letter-spacing: 0.01em;
-        }
-
-        .teacher-script {
-            font-family: 'Marck Script', 'Caveat', cursive;
-        }
-
-        .wrong-strike {
-            color: #991b1b;
-            text-decoration: line-through;
-            text-decoration-color: var(--pen-red);
-            text-decoration-thickness: 2px;
-        }
-
-        /* Чистые карточки и поля */
-        .clean-card {
-            background-color: rgba(255, 255, 255, 0.96);
-            border: 1px solid #cbd5e1;
-            border-radius: 14px;
-            box-shadow: 0 2px 8px rgba(27, 54, 93, 0.04);
-        }
-
-        .line-field {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
+        /* Белые карточки */
+        .k-card {
             background-color: #ffffff;
             color: var(--ink);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.24), 0 4px 0 rgba(15, 23, 42, 0.08);
+        }
+
+        .k-card-soft {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Поля ввода */
+        .k-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-weight: 700;
             font-size: 0.95rem;
-            font-weight: 500;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            color: #0f172a;
+            background-color: #f8fafc;
+            transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .line-field:focus {
+        .k-input:focus {
             outline: none;
-            border-color: var(--ink);
-            box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.1);
+            border-color: var(--brand-accent);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
         }
 
-        .btn-ink {
-            background-color: var(--ink);
-            color: #ffffff;
-            font-weight: 600;
-            border-radius: 10px;
-            transition: background-color 0.15s ease, transform 0.12s ease;
+        /* Объёмные кнопки */
+        .btn-3d {
+            font-weight: 800;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
-        .btn-ink:hover:not(:disabled) {
-            background-color: #142a4a;
-            transform: translateY(-1px);
+        .btn-3d:hover:not(:disabled) {
+            filter: brightness(1.06);
         }
 
-        .btn-ink:disabled {
-            opacity: 0.6;
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+        }
+
+        .btn-3d:disabled {
+            opacity: 0.45;
             cursor: not-allowed;
         }
 
-        /* Горизонтальный маршрут из 4 карточек */
+        .btn-green {
+            background: linear-gradient(135deg, var(--ans-emerald-light), var(--ans-emerald));
+            color: #ffffff;
+            box-shadow: 0 4px 0 var(--ans-emerald-dark);
+        }
+        .btn-green:active:not(:disabled) { box-shadow: 0 1px 0 var(--ans-emerald-dark); }
+
+        .btn-blue {
+            background: linear-gradient(135deg, var(--ans-sky-light), var(--ans-sky));
+            color: #ffffff;
+            box-shadow: 0 4px 0 var(--ans-sky-dark);
+        }
+        .btn-blue:active:not(:disabled) { box-shadow: 0 1px 0 var(--ans-sky-dark); }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #4f46e5, #3730a3);
+            color: #ffffff;
+            box-shadow: 0 4px 0 var(--brand-indigo-dark);
+        }
+        .btn-purple:active:not(:disabled) { box-shadow: 0 1px 0 var(--brand-indigo-dark); }
+
+        .btn-red {
+            background: linear-gradient(135deg, var(--ans-rose-light), var(--ans-rose));
+            color: #ffffff;
+            box-shadow: 0 4px 0 var(--ans-rose-dark);
+        }
+        .btn-red:active:not(:disabled) { box-shadow: 0 1px 0 var(--ans-rose-dark); }
+
+        .btn-white {
+            background-color: #ffffff;
+            color: var(--brand-indigo);
+            box-shadow: 0 3px 0 #cbd5e1;
+        }
+        .btn-white:active:not(:disabled) { box-shadow: 0 1px 0 #cbd5e1; }
+
+        /* 4 карточки вариантов ответа с буквенными бейджами А, Б, В, Г */
+        .answer-tile {
+            position: relative;
+            width: 100%;
+            min-height: 82px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 1.05rem;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s ease, filter 0.15s ease;
+        }
+
+        .answer-tile:hover:not(:disabled) {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+        }
+
+        .answer-tile:active:not(:disabled) {
+            transform: translateY(3px);
+        }
+
+        .answer-tile:disabled {
+            cursor: default;
+        }
+
+        .tile-0 { background: linear-gradient(135deg, var(--ans-rose-light), var(--ans-rose)); box-shadow: 0 5px 0 var(--ans-rose-dark); }
+        .tile-1 { background: linear-gradient(135deg, var(--ans-sky-light), var(--ans-sky)); box-shadow: 0 5px 0 var(--ans-sky-dark); }
+        .tile-2 { background: linear-gradient(135deg, var(--ans-amber-light), var(--ans-amber)); box-shadow: 0 5px 0 var(--ans-amber-dark); }
+        .tile-3 { background: linear-gradient(135deg, var(--ans-emerald-light), var(--ans-emerald)); box-shadow: 0 5px 0 var(--ans-emerald-dark); }
+
+        .tile-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.22);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .tile-dimmed {
+            opacity: 0.28 !important;
+            filter: grayscale(0.45);
+        }
+
+        .tile-correct-ring {
+            outline: 4px solid #ffffff;
+            outline-offset: 2px;
+            transform: scale(1.015);
+        }
+
+        /* Сетка маршрута */
         .route-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -204,117 +300,69 @@
         }
 
         .route-card {
-            background-color: rgba(255, 255, 255, 0.96);
-            border: 1px solid #cbd5e1;
-            border-radius: 14px;
+            background: #ffffff;
+            color: var(--ink);
+            border-radius: 18px;
             padding: 16px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18), 0 4px 0 rgba(15, 23, 42, 0.08);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             gap: 12px;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            transition: transform 0.15s ease;
         }
 
         .route-card.active {
-            border: 2px solid var(--ink);
-            box-shadow: 0 6px 16px rgba(27, 54, 93, 0.08);
+            outline: 3px solid #fbbf24;
+            outline-offset: 2px;
         }
 
         .route-card.done {
-            border-color: #16a34a;
-            background-color: #f0fdf4;
+            background: #ecfdf5;
+            box-shadow: 0 4px 0 #10b981;
         }
 
         .route-card.locked {
-            background-color: #f8fafc;
-            border-style: dashed;
-            border-color: #cbd5e1;
-            opacity: 0.78;
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+            box-shadow: none;
+            border: 1.5px dashed rgba(255, 255, 255, 0.3);
         }
 
-        /* Варианты ответа */
-        .option-btn {
-            border: 1.5px solid #cbd5e1;
-            background-color: #ffffff;
-            border-radius: 12px;
-            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+        /* Анимация появления */
+        .pop-in {
+            animation: popIn 0.32s cubic-bezier(0.18, 0.89, 0.32, 1.2) forwards;
         }
 
-        .option-btn:hover:not(:disabled) {
-            border-color: var(--ink);
-            background-color: #f8fafc;
-            transform: translateY(-1px);
-        }
-
-        /* 3D-анимация перелистывания страницы */
-        .page-flip-in {
-            transform-origin: left center;
-            animation: pageFlipIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .page-flip-back-in {
-            transform-origin: right center;
-            animation: pageFlipBackIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        .flip-shadow {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 20;
-            opacity: 0;
-            background: linear-gradient(90deg, rgba(27, 54, 93, 0.14) 0%, rgba(27, 54, 93, 0.04) 24%, rgba(255, 255, 255, 0) 60%);
-        }
-
-        .flip-shadow.active {
-            animation: shadowSweep 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes pageFlipIn {
+        @keyframes popIn {
             0% {
-                opacity: 0.35;
-                transform: perspective(1600px) rotateY(-20deg) translateX(18px);
+                opacity: 0;
+                transform: translateY(12px) scale(0.98);
             }
             100% {
                 opacity: 1;
-                transform: perspective(1600px) rotateY(0deg) translateX(0);
+                transform: translateY(0) scale(1);
             }
         }
 
-        @keyframes pageFlipBackIn {
-            0% {
-                opacity: 0.35;
-                transform: perspective(1600px) rotateY(20deg) translateX(-18px);
-            }
-            100% {
-                opacity: 1;
-                transform: perspective(1600px) rotateY(0deg) translateX(0);
-            }
+        .wrong-strike {
+            color: var(--ans-rose);
+            text-decoration: line-through;
+            text-decoration-thickness: 2.5px;
         }
 
-        @keyframes shadowSweep {
-            0% { opacity: 0.9; transform: translateX(-8%); }
-            100% { opacity: 0; transform: translateX(30%); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .page-flip-in, .page-flip-back-in, .flip-shadow.active {
-                animation: none !important;
-            }
-        }
-
-        /* Круглая печать с оценкой */
         .grade-stamp {
-            width: 104px;
-            height: 104px;
+            width: 108px;
+            height: 108px;
             border-radius: 999px;
-            border: 3.5px solid var(--pen-red);
-            color: var(--pen-red);
-            background-color: #fef2f2;
+            background: linear-gradient(135deg, #312e81, #4f46e5);
+            color: #fbbf24;
+            box-shadow: 0 6px 0 var(--brand-indigo-dark);
             display: flex;
             align-items: center;
             justify-content: center;
-            transform: rotate(-6deg);
+            font-size: 3.75rem;
+            font-weight: 900;
             flex-shrink: 0;
         }
 
@@ -327,378 +375,402 @@
             z-index: 60;
         }
 
-        /* Стили печати */
+        /* Печать сертификата */
         @media print {
-            body { background: #ffffff !important; }
-            .site-header, .notebook-page::before, .flip-shadow, footer,
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            .bg-shapes, .app-header, footer,
             #homeView, #gameView, #levelCompleteView,
             #resultSummary, #resultActions, #cheatsheetModal, #confettiCanvas {
                 display: none !important;
             }
-            .notebook-stage { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
-            .notebook-page { border: none !important; box-shadow: none !important; background: #ffffff !important; }
-            .page-content { padding: 0 !important; }
+            main {
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
             #finalView { display: block !important; }
-            #certificateWrapper { border: none !important; box-shadow: none !important; padding: 0 !important; }
+            #certificateWrapper {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- Декоративный фон -->
+    <div class="bg-shapes" aria-hidden="true">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+    </div>
+
     <canvas id="confettiCanvas"></canvas>
 
-    <!-- МИНИМАЛИСТИЧНАЯ ШАПКА -->
-    <header class="site-header sticky top-0 z-30">
-        <div class="max-w-[1040px] mx-auto px-4 md:px-6 py-3 flex items-center justify-between gap-3">
-            <button onclick="goHome()" class="flex items-center gap-2.5 text-left focus:outline-none">
+    <!-- ШАПКА -->
+    <header class="app-header">
+        <div class="max-w-[1060px] mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <button onclick="goHome()" class="flex items-center gap-3 text-left focus:outline-none">
                 <div class="logo-box">G</div>
                 <div class="leading-tight">
-                    <div class="font-bold text-[#1b365d] text-sm sm:text-base tracking-tight">
-                        GramLab <span class="hidden sm:inline font-normal text-slate-500">— лаборатория грамотной речи</span>
+                    <div class="font-black text-white text-base sm:text-lg tracking-tight">
+                        GramLab
                     </div>
-                    <div class="text-[11px] text-slate-500 sm:hidden">лаборатория грамотной речи</div>
+                    <div class="text-[11px] sm:text-xs font-semibold text-indigo-200">
+                        лаборатория грамотной речи
+                    </div>
                 </div>
             </button>
 
-            <div class="hidden md:block text-xs font-semibold text-slate-500 bg-slate-100 border border-slate-200 px-3 py-1 rounded-full">
+            <div class="hidden md:flex items-center gap-2 bg-white/10 border border-white/20 px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wide text-indigo-50">
                 3 уровня · 30 заданий
             </div>
 
             <div class="flex items-center gap-2">
                 <button onclick="toggleSound()" title="Звук"
-                    class="w-9 h-9 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center transition">
+                    class="btn-3d btn-white w-10 h-10 p-0 text-base">
                     <span id="soundIcon">🔊</span>
                 </button>
                 <button onclick="openCheatsheet()"
-                    class="px-3.5 py-2 rounded-lg border border-[#1b365d] text-[#1b365d] hover:bg-[#1b365d] hover:text-white font-semibold text-xs sm:text-sm transition">
+                    class="btn-3d btn-white px-4 py-2 text-xs sm:text-sm">
                     Шпаргалка
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- ОСНОВНОЙ ТЕТРАДНЫЙ ЛИСТ -->
-    <main class="notebook-stage">
-        <div id="notebookPage" class="notebook-page">
-            <div id="flipShadow" class="flip-shadow"></div>
-            <div class="page-content">
+    <!-- ОСНОВНОЙ КОНТЕЙНЕР -->
+    <main class="relative z-10 max-w-[1060px] w-full mx-auto px-4 py-6 sm:py-8 flex-1">
 
-                <!-- 1. ГЛАВНАЯ (ТИТУЛЬНАЯ) СТРАНИЦА -->
-                <section id="homeView" class="space-y-8">
+        <!-- 1. ГЛАВНАЯ СТРАНИЦА (ЛОББИ) -->
+        <section id="homeView" class="space-y-8 pop-in">
 
-                    <!-- Центрированный заголовок без жёлтой заливки -->
-                    <div class="text-center max-w-2xl mx-auto space-y-3 pt-2">
-                        <div class="text-xs font-semibold uppercase tracking-widest text-slate-500">
-                            Русский язык · 8 класс · 3 уровня · 30 заданий
+            <!-- Заголовок -->
+            <div class="text-center max-w-2xl mx-auto space-y-3 pt-2">
+                <div class="inline-block bg-white/10 border border-white/25 px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                    Русский язык · 8 класс
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight drop-shadow-sm">
+                    Грамотная речь без лишних ошибок
+                </h1>
+                <p class="text-indigo-100 text-sm sm:text-base font-medium leading-relaxed">
+                    Интерактивный тренажёр: 3 уровня, 30 заданий, мгновенная проверка с правилами и именной сертификат.
+                </p>
+            </div>
+
+            <!-- Карточка входа -->
+            <div id="loginCard" class="k-card max-w-md mx-auto p-6 sm:p-7 space-y-4">
+                <div class="text-center space-y-1">
+                    <h2 class="text-xl font-black text-indigo-900">Вход в игру</h2>
+                    <p class="text-xs font-semibold text-slate-500">Заполни поля, чтобы начать тренажёр</p>
+                </div>
+                <form id="studentForm" onsubmit="handleLogin(event)" class="space-y-3">
+                    <div>
+                        <label for="firstNameInput" class="block text-xs font-extrabold text-slate-600 mb-1 uppercase tracking-wide">Имя</label>
+                        <input id="firstNameInput" type="text" placeholder=" Имя" class="k-input">
+                    </div>
+                    <div>
+                        <label for="lastNameInput" class="block text-xs font-extrabold text-slate-600 mb-1 uppercase tracking-wide">Фамилия</label>
+                        <input id="lastNameInput" type="text" placeholder=" Фамилия" class="k-input">
+                    </div>
+                    <div>
+                        <label for="classInput" class="block text-xs font-extrabold text-slate-600 mb-1 uppercase tracking-wide">Класс</label>
+                        <input id="classInput" type="text" placeholder="Класс " class="k-input">
+                    </div>
+                    <div id="loginError" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border-2 border-rose-200 rounded-xl px-3 py-2 text-center">
+                        Пожалуйста, заполни имя, фамилию и класс!
+                    </div>
+                    <button type="submit" class="btn-3d btn-green w-full py-3.5 text-base sm:text-lg mt-1">
+                        Начать игру!
+                    </button>
+                </form>
+            </div>
+
+            <!-- Карточка после входа -->
+            <div id="welcomeCard" class="hidden k-card max-w-2xl mx-auto p-6 sm:p-7 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">
+                            Ученик готов · Баллы: <span id="homeTotalScore">0</span> / 30
                         </div>
-                        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#1b365d] tracking-tight leading-tight">
-                            Грамотная речь без лишних ошибок
-                        </h1>
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                            Интерактивный тренажёр в формате школьной тетради: отработка согласования слов, падежного управления и речевых норм с проверкой и именным сертификатом.
+                        <h2 id="greetingTitle" class="text-xl sm:text-2xl font-black text-slate-900">Привет!</h2>
+                    </div>
+                    <button onclick="switchStudent()" class="btn-3d btn-white border border-slate-200 px-4 py-2 text-xs sm:text-sm">
+                        Сменить ученика
+                    </button>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-slate-600 leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                    Правила: за верный ответ — <strong>1 балл</strong>. Подсказка <strong>50:50</strong> доступна один раз на 1-м и 2-м уровнях. Прохождение строго по порядку: <strong>1 → 2 → 3 → Сертификат</strong>.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <button id="mainStartBtn" onclick="startNextAvailableLevel()" class="btn-3d btn-green flex-1 min-w-[200px] py-3.5 text-base">
+                        Начать
+                    </button>
+                    <button id="viewCertificateBtn" onclick="openFinalView()"
+                        class="hidden btn-3d btn-blue px-6 py-3.5 text-base">
+                        Сертификат
+                    </button>
+                </div>
+            </div>
+
+            <!-- Маршрут из 4 шагов -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <h2 class="text-sm font-black uppercase tracking-wider text-white">Маршрут игры</h2>
+                    <span class="text-xs font-bold text-indigo-200">1 → 2 → 3 → Сертификат</span>
+                </div>
+                <div id="levelsGrid" class="route-grid"></div>
+            </div>
+
+            <!-- Карточка «Ловушка дня» -->
+            <div class="k-card p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1 md:w-1/3">
+                        <div class="inline-block bg-indigo-100 text-indigo-800 text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
+                            Ловушка дня · <span id="trapCounter">1 / 5</span>
+                        </div>
+                        <p id="trapRule" class="text-xs sm:text-sm font-semibold text-slate-600 leading-relaxed pt-1">
+                            «Одеть» можно кого-то, а «надеть» — что-то на себя.
                         </p>
                     </div>
-
-                    <!-- Форма входа в одну линию на ПК / карточка ученика -->
-                    <div id="loginCard" class="clean-card p-5">
-                        <form id="studentForm" onsubmit="handleLogin(event)" class="space-y-3">
-                            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                                <div class="md:col-span-3">
-                                    <label for="firstNameInput" class="block text-xs font-semibold text-slate-600 mb-1">Имя</label>
-                                    <input id="firstNameInput" type="text" placeholder="Алина" class="line-field">
-                                </div>
-                                <div class="md:col-span-4">
-                                    <label for="lastNameInput" class="block text-xs font-semibold text-slate-600 mb-1">Фамилия</label>
-                                    <input id="lastNameInput" type="text" placeholder="Смирнова" class="line-field">
-                                </div>
-                                <div class="md:col-span-2">
-                                    <label for="classInput" class="block text-xs font-semibold text-slate-600 mb-1">Класс</label>
-                                    <input id="classInput" type="text" placeholder="8А" class="line-field">
-                                </div>
-                                <div class="md:col-span-3">
-                                    <button type="submit" class="btn-ink w-full px-5 py-2.5 text-sm sm:text-base">
-                                        Начать
-                                    </button>
-                                </div>
-                            </div>
-                            <div id="loginError" class="hidden text-xs sm:text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
-                                Пожалуйста, заполни все поля: имя, фамилию и класс.
-                            </div>
-                        </form>
+                    <div class="flex-1 flex flex-wrap items-center justify-center gap-3 sm:gap-5 px-4 py-3 rounded-xl bg-slate-50 border-2 border-slate-200">
+                        <span id="trapWrong" class="wrong-strike text-base sm:text-lg font-extrabold">одел пальто</span>
+                        <span class="text-slate-400 font-black text-xl">→</span>
+                        <span id="trapRight" class="text-lg sm:text-2xl font-black text-emerald-700">надел пальто</span>
                     </div>
-
-                    <div id="welcomeCard" class="hidden clean-card p-5">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div class="space-y-1">
-                                <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-                                    <span>Тетрадь ученика</span>
-                                    <span>·</span>
-                                    <span class="text-[#1b365d]">Баллы: <span id="homeTotalScore">0</span> / 30</span>
-                                </div>
-                                <h2 id="greetingTitle" class="text-lg sm:text-xl font-bold text-[#1b365d]">Привет!</h2>
-                                <p class="text-xs sm:text-sm text-slate-600">
-                                    Правила: 1 балл за верный ответ · подсказка 50:50 один раз на 1 и 2 уровнях · прохождение строго по порядку: 1 → 2 → 3 → Сертификат.
-                                </p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                <button id="mainStartBtn" onclick="startNextAvailableLevel()" class="btn-ink px-5 py-2.5 text-sm">
-                                    Начать
-                                </button>
-                                <button id="viewCertificateBtn" onclick="openFinalView()"
-                                    class="hidden px-4 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition">
-                                    Сертификат
-                                </button>
-                                <button onclick="switchStudent()"
-                                    class="px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
-                                    Сменить ученика
-                                </button>
-                            </div>
-                        </div>
+                    <div class="shrink-0">
+                        <button onclick="nextTrap()" class="btn-3d btn-purple w-full md:w-auto px-5 py-2.5 text-xs sm:text-sm whitespace-nowrap">
+                            Следующая →
+                        </button>
                     </div>
-
-                    <!-- Горизонтальный маршрут из 4 карточек -->
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Маршрут прохождения</h2>
-                            <span class="text-xs text-slate-500">1 → 2 → 3 → Сертификат</span>
-                        </div>
-                        <div id="levelsGrid" class="route-grid"></div>
-                    </div>
-
-                    <!-- Спокойный блок «Ловушка дня» -->
-                    <div class="clean-card p-5">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div class="space-y-1 md:w-1/3">
-                                <div class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                                    Ловушка дня · <span id="trapCounter">1 / 5</span>
-                                </div>
-                                <p id="trapRule" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                                    «Одеть» можно кого-то, а «надеть» — что-то на себя.
-                                </p>
-                            </div>
-
-                            <div class="flex-1 flex flex-wrap items-center justify-center gap-4 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                                <span id="trapWrong" class="wrong-strike text-base sm:text-lg font-medium">одел пальто</span>
-                                <span class="text-slate-400 font-bold">→</span>
-                                <span id="trapRight" class="teacher-script text-3xl font-bold text-[#1b365d] leading-none">надел пальто</span>
-                            </div>
-
-                            <div class="shrink-0 flex justify-end">
-                                <button onclick="nextTrap()"
-                                    class="w-full md:w-auto px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-[#1b365d] font-semibold text-sm transition whitespace-nowrap">
-                                    Другой пример →
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                </section>
-
-                <!-- 2. ИГРОВОЙ ЭКРАН -->
-                <section id="gameView" class="hidden max-w-3xl mx-auto space-y-5">
-                    <div class="clean-card p-4 space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <button onclick="goHome()" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
-                                ← На главную
-                            </button>
-                            <div id="gameLevelTitle" class="font-bold text-[#1b365d] text-sm sm:text-base">
-                                1. «Новичок»
-                            </div>
-                            <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold text-slate-700">
-                                <span>Баллы: <strong id="gameScore" class="text-[#1b365d]">0</strong>/30</span>
-                                <span>Серия: <strong id="gameStreak" class="text-emerald-700">0</strong></span>
-                            </div>
-                        </div>
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] font-medium text-slate-500">
-                                <span id="questionCounter">Задание 1 из 10</span>
-                                <span id="progressPercent">10%</span>
-                            </div>
-                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-                                <div id="progressBar" class="h-full bg-[#1b365d] rounded-full transition-all duration-300" style="width: 10%;"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="questionSheet" class="clean-card p-5 sm:p-8 space-y-5">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span id="taskBadge" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                                Вопрос
-                            </span>
-                            <button id="hint5050Btn" onclick="useHint5050()"
-                                class="hidden px-3 py-1.5 rounded-lg border border-[#1b365d] text-[#1b365d] hover:bg-slate-50 text-xs font-semibold transition">
-                                Подсказка 50:50
-                            </button>
-                        </div>
-
-                        <h3 id="questionText" class="text-lg sm:text-xl font-bold text-[#1b365d] leading-relaxed whitespace-pre-line"></h3>
-
-                        <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-
-                        <div id="expertContainer" class="hidden space-y-4">
-                            <textarea id="expertInput" rows="3" placeholder="Запиши свой вариант ответа..." class="line-field resize-y text-base"></textarea>
-                            <div id="expertCheckAction">
-                                <button onclick="revealExpertAnswer()" class="btn-ink px-6 py-2.5 text-sm">
-                                    Проверить себя
-                                </button>
-                            </div>
-                            <div id="expertSelfGrade" class="hidden space-y-3">
-                                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-                                    <div class="text-xs font-semibold uppercase tracking-wider text-emerald-800 mb-1">Эталонный вариант:</div>
-                                    <div id="expertReference" class="teacher-hand text-3xl font-bold text-emerald-800 leading-snug"></div>
-                                </div>
-                                <div class="flex flex-wrap gap-3">
-                                    <button onclick="gradeExpert(true)" class="flex-1 min-w-[220px] px-5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition">
-                                        Учитель засчитал мой вариант (+1)
-                                    </button>
-                                    <button onclick="gradeExpert(false)" class="flex-1 min-w-[160px] px-5 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
-                                        Есть ошибка (0)
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="feedbackBox" class="hidden rounded-xl p-4 border space-y-1.5">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div id="feedbackTitle" class="font-bold text-sm sm:text-base"></div>
-                                <div id="feedbackCorrectWord" class="teacher-hand text-2xl sm:text-3xl font-bold text-emerald-800"></div>
-                            </div>
-                            <p id="feedbackRule" class="text-sm text-slate-700 leading-relaxed"></p>
-                        </div>
-
-                        <div class="flex justify-end">
-                            <button id="nextQuestionBtn" onclick="nextQuestion()" class="hidden btn-ink px-6 py-2.5 text-sm">
-                                Дальше →
-                            </button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 3. ЭКРАН ИТОГА УРОВНЯ -->
-                <section id="levelCompleteView" class="hidden max-w-xl mx-auto">
-                    <div class="clean-card p-6 sm:p-10 text-center space-y-6">
-                        <div id="lvlDoneIcon" class="text-5xl">✓</div>
-                        <div class="space-y-1.5">
-                            <div class="text-xs font-semibold uppercase tracking-widest text-slate-500">Уровень завершён</div>
-                            <h2 id="lvlDoneTitle" class="text-2xl sm:text-3xl font-extrabold text-[#1b365d]">Отлично!</h2>
-                            <p id="lvlDoneSubtitle" class="text-slate-600 text-sm sm:text-base"></p>
-                        </div>
-                        <div class="inline-flex items-center gap-6 px-6 py-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                            <div>
-                                <div class="text-xs text-slate-500">За уровень</div>
-                                <div id="lvlDoneScore" class="text-2xl font-extrabold text-[#1b365d]">0 / 10</div>
-                            </div>
-                            <div class="w-px h-9 bg-slate-200"></div>
-                            <div>
-                                <div class="text-xs text-slate-500">Всего баллов</div>
-                                <div id="lvlDoneTotal" class="text-2xl font-extrabold text-emerald-700">0 / 30</div>
-                            </div>
-                        </div>
-                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                            <button id="lvlNextBtn" onclick="proceedAfterLevel()" class="btn-ink w-full sm:w-auto px-6 py-3 text-sm sm:text-base"></button>
-                            <button onclick="goHome()" class="w-full sm:w-auto px-5 py-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
-                                На главную
-                            </button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 4. ФИНАЛ И СЕРТИФИКАТ -->
-                <section id="finalView" class="hidden max-w-3xl mx-auto space-y-6">
-                    <div id="resultSummary" class="clean-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-                        <div class="space-y-1.5 text-center sm:text-left">
-                            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Итоги тренажёра</div>
-                            <h2 id="finalHeadline" class="text-2xl sm:text-3xl font-extrabold text-[#1b365d]">Отличный результат!</h2>
-                            <p class="text-slate-700 text-sm sm:text-base">
-                                Итоговый результат: <strong id="finalScoreText" class="text-[#1b365d]">0 из 30</strong> баллов.
-                            </p>
-                            <p id="finalComment" class="text-sm text-slate-600"></p>
-                        </div>
-                        <div class="grade-stamp">
-                            <span id="finalGradeMark" class="teacher-hand text-7xl font-bold leading-none">5</span>
-                        </div>
-                    </div>
-
-                    <div id="certificateWrapper" class="p-3 sm:p-4 bg-white rounded-2xl shadow-md border border-slate-200">
-                        <div id="certificate" class="relative p-6 sm:p-10 rounded-xl border-4 border-double border-[#1b365d] bg-[#fcfdff] text-center overflow-hidden">
-                            <div class="relative z-10 space-y-5">
-                                <div class="flex items-center justify-between border-b border-slate-200 pb-4">
-                                    <div class="flex items-center gap-2.5">
-                                        <div class="logo-box">G</div>
-                                        <div class="text-left">
-                                            <div class="text-lg font-extrabold text-[#1b365d] leading-none">GramLab</div>
-                                            <div class="text-[11px] text-slate-500">лаборатория грамотной речи</div>
-                                        </div>
-                                    </div>
-                                    <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#1b365d]">Сертификат</div>
-                                </div>
-
-                                <div>
-                                    <p class="text-sm text-slate-600">Настоящим подтверждается, что ученик(ца)</p>
-                                    <div id="certStudentName" class="teacher-script text-4xl sm:text-5xl text-[#1b365d] border-b border-slate-400 inline-block px-8 pb-1 mt-2">
-                                        Имя Фамилия
-                                    </div>
-                                    <div class="text-slate-700 font-medium mt-2 text-base">
-                                        класс <span id="certStudentClass" class="font-bold text-[#1b365d]">8А</span>
-                                    </div>
-                                </div>
-
-                                <p class="text-slate-600 max-w-lg mx-auto text-sm">
-                                    успешно прошёл(ла) все 3 уровня образовательного тренажёра по русскому языку (30 заданий).
-                                </p>
-
-                                <div class="flex flex-wrap items-center justify-center gap-6">
-                                    <div class="px-5 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                                        <div class="text-xs text-slate-500">Баллы</div>
-                                        <div class="text-xl font-extrabold text-[#1b365d]"><span id="certScore">0</span> / 30</div>
-                                    </div>
-                                    <div class="px-5 py-2.5 rounded-xl bg-red-50 border border-red-200">
-                                        <div class="text-xs text-red-700">Оценка</div>
-                                        <div id="certGrade" class="teacher-hand text-4xl font-bold text-red-600 leading-none">5</div>
-                                    </div>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 text-left max-w-lg mx-auto text-sm">
-                                    <div>
-                                        <div class="text-slate-500 text-xs mb-1">Дата:</div>
-                                        <div id="certDate" class="font-semibold text-[#1b365d] border-b border-slate-400 pb-1">28.12.2026</div>
-                                    </div>
-                                    <div>
-                                        <div class="text-slate-500 text-xs mb-1">Подпись учителя:</div>
-                                        <div class="border-b border-slate-400 pb-1 h-6"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="resultActions" class="flex flex-wrap items-center justify-center gap-3">
-                        <button id="pdfBtn" onclick="downloadCertificatePDF()" class="btn-ink px-6 py-2.5 text-sm">Скачать PDF</button>
-                        <button onclick="window.print()" class="px-6 py-2.5 rounded-lg border border-[#1b365d] bg-white hover:bg-slate-50 text-[#1b365d] font-semibold text-sm transition">Распечатать</button>
-                        <button onclick="restartAll()" class="px-6 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">Пройти заново</button>
-                    </div>
-                </section>
-
+                </div>
             </div>
-        </div>
+
+        </section>
+
+        <!-- 2. ИГРОВОЙ ЭКРАН -->
+        <section id="gameView" class="hidden max-w-4xl mx-auto space-y-5 pop-in">
+
+            <!-- Верхняя панель статуса -->
+            <div class="k-card-soft p-3.5 sm:p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button onclick="goHome()" class="btn-3d btn-white px-3.5 py-1.5 text-xs sm:text-sm">
+                        ← В меню
+                    </button>
+                    <div id="gameLevelTitle" class="font-black text-white text-sm sm:text-lg tracking-tight">
+                        1. «Новичок»
+                    </div>
+                    <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-extrabold">
+                        <span class="bg-white/20 px-3 py-1 rounded-full">
+                            ⭐ <span id="gameScore">0</span> / 30
+                        </span>
+                        <span class="bg-amber-500/90 px-3 py-1 rounded-full">
+                            🔥 <span id="gameStreak">0</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <div class="flex justify-between text-[11px] font-bold text-indigo-100">
+                        <span id="questionCounter">Вопрос 1 / 10</span>
+                        <span id="progressPercent">10%</span>
+                    </div>
+                    <div class="w-full h-3 bg-black/25 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-amber-300 to-emerald-400 rounded-full transition-all duration-300" style="width: 10%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка вопроса -->
+            <div id="questionSheet" class="space-y-4">
+                <div class="k-card p-6 sm:p-8 text-center space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span id="taskBadge" class="inline-block bg-indigo-100 text-indigo-800 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full">
+                            Вопрос
+                        </span>
+                        <button id="hint5050Btn" onclick="useHint5050()"
+                            class="hidden btn-3d btn-blue px-4 py-1.5 text-xs">
+                            50:50
+                        </button>
+                    </div>
+                    <h3 id="questionText" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug whitespace-pre-line py-2"></h3>
+                </div>
+
+                <!-- 4 цветные карточки ответов с буквами А, Б, В, Г -->
+                <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+                <!-- Блок 3 уровня «Эксперт» -->
+                <div id="expertContainer" class="hidden k-card p-5 sm:p-6 space-y-4">
+                    <textarea id="expertInput" rows="3" placeholder="Введи свой исправленный вариант или предложение..." class="k-input resize-y text-base"></textarea>
+                    <div id="expertCheckAction" class="flex justify-end">
+                        <button onclick="revealExpertAnswer()" class="btn-3d btn-purple px-6 py-3 text-sm sm:text-base">
+                            Проверить
+                        </button>
+                    </div>
+                    <div id="expertSelfGrade" class="hidden space-y-3">
+                        <div class="p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300">
+                            <div class="text-xs font-black uppercase tracking-wider text-emerald-800 mb-1">Эталонный ответ:</div>
+                            <div id="expertReference" class="text-base sm:text-lg font-extrabold text-emerald-900 leading-snug"></div>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="gradeExpert(true)" class="btn-3d btn-green flex-1 min-w-[240px] py-3 text-sm sm:text-base">
+                                Учитель засчитал мой вариант (+1)
+                            </button>
+                            <button onclick="gradeExpert(false)" class="btn-3d btn-red flex-1 min-w-[160px] py-3 text-sm sm:text-base">
+                                Есть ошибка (0)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Плашка результата и правила -->
+                <div id="feedbackBox" class="hidden rounded-2xl p-5 shadow-lg space-y-2 text-white pop-in">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div id="feedbackTitle" class="text-lg sm:text-xl font-black"></div>
+                        <div id="feedbackCorrectWord" class="bg-white/20 px-3 py-1 rounded-lg font-extrabold text-sm sm:text-base"></div>
+                    </div>
+                    <p id="feedbackRule" class="text-sm font-semibold text-white/95 leading-relaxed"></p>
+                </div>
+
+                <div class="flex justify-end">
+                    <button id="nextQuestionBtn" onclick="nextQuestion()" class="hidden btn-3d btn-white px-7 py-3 text-base">
+                        Дальше →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ПРОМЕЖУТОЧНЫЙ ЭКРАН ИТОГА УРОВНЯ -->
+        <section id="levelCompleteView" class="hidden max-w-xl mx-auto pop-in">
+            <div class="k-card p-7 sm:p-10 text-center space-y-6">
+                <div class="text-6xl">🎉</div>
+                <div class="space-y-1.5">
+                    <div class="text-xs font-black uppercase tracking-widest text-indigo-700">Уровень пройден!</div>
+                    <h2 id="lvlDoneTitle" class="text-2xl sm:text-3xl font-black text-slate-900">Отлично!</h2>
+                    <p id="lvlDoneSubtitle" class="text-sm font-semibold text-slate-600"></p>
+                </div>
+                <div class="inline-flex items-center gap-6 px-6 py-4 rounded-2xl bg-slate-100 border-2 border-slate-200">
+                    <div>
+                        <div class="text-xs font-bold text-slate-500">За уровень</div>
+                        <div id="lvlDoneScore" class="text-2xl font-black text-indigo-800">0 / 10</div>
+                    </div>
+                    <div class="w-0.5 h-10 bg-slate-300"></div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-500">Всего</div>
+                        <div id="lvlDoneTotal" class="text-2xl font-black text-emerald-700">0 / 30</div>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="lvlNextBtn" onclick="proceedAfterLevel()" class="btn-3d btn-green w-full sm:w-auto px-6 py-3.5 text-sm sm:text-base"></button>
+                    <button onclick="goHome()" class="btn-3d btn-white border border-slate-200 w-full sm:w-auto px-5 py-3.5 text-sm">
+                        В меню
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ФИНАЛ И СЕРТИФИКАТ -->
+        <section id="finalView" class="hidden max-w-3xl mx-auto space-y-6 pop-in">
+            <div id="resultSummary" class="k-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="space-y-1.5 text-center sm:text-left">
+                    <div class="text-xs font-black uppercase tracking-wider text-indigo-700">Финальный результат</div>
+                    <h2 id="finalHeadline" class="text-2xl sm:text-3xl font-black text-slate-900">Отлично!</h2>
+                    <p class="text-slate-700 font-bold text-base">
+                        Набрано: <span id="finalScoreText" class="text-indigo-800">0 из 30</span> баллов
+                    </p>
+                    <p id="finalComment" class="text-sm font-semibold text-slate-600"></p>
+                </div>
+                <div class="grade-stamp">
+                    <span id="finalGradeMark">5</span>
+                </div>
+            </div>
+
+            <!-- Именной сертификат -->
+            <div id="certificateWrapper" class="p-3 sm:p-4 bg-white rounded-2xl shadow-xl">
+                <div id="certificate" class="p-6 sm:p-10 rounded-xl border-4 border-indigo-900 bg-white text-center space-y-5 text-slate-900">
+                    <div class="flex items-center justify-between border-b-2 border-indigo-100 pb-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-amber-500 text-white font-black text-xl flex items-center justify-center">G</div>
+                            <div class="text-left">
+                                <div class="text-lg font-black text-indigo-900 leading-none">GramLab</div>
+                                <div class="text-[11px] font-bold text-slate-500">лаборатория грамотной речи</div>
+                            </div>
+                        </div>
+                        <div class="text-xs font-black uppercase tracking-[0.2em] text-indigo-900">Сертификат</div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-sm font-semibold text-slate-500">Настоящим подтверждается, что ученик(ца)</p>
+                        <div id="certStudentName" class="text-2xl sm:text-4xl font-black text-indigo-900 border-b-2 border-indigo-900 inline-block px-6 pb-1">
+                            Имя Фамилия
+                        </div>
+                        <div class="text-sm sm:text-base font-bold text-slate-700 pt-1">
+                            класс <span id="certStudentClass" class="text-indigo-900">8А</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm font-semibold text-slate-600 max-w-lg mx-auto">
+                        успешно прошёл(ла) все 3 уровня образовательного тренажёра по русскому языку (30 заданий).
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-6">
+                        <div class="px-5 py-3 rounded-xl bg-indigo-50 border-2 border-indigo-200">
+                            <div class="text-xs font-bold text-indigo-700">Баллы</div>
+                            <div class="text-2xl font-black text-indigo-900"><span id="certScore">0</span> / 30</div>
+                        </div>
+                        <div class="px-5 py-3 rounded-xl bg-emerald-50 border-2 border-emerald-200">
+                            <div class="text-xs font-bold text-emerald-700">Оценка</div>
+                            <div id="certGrade" class="text-2xl font-black text-emerald-700">5</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 text-left max-w-lg mx-auto text-sm font-semibold">
+                        <div>
+                            <div class="text-xs text-slate-500 mb-1">Дата:</div>
+                            <div id="certDate" class="font-bold text-slate-900 border-b-2 border-slate-300 pb-1">28.12.2026</div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-500 mb-1">Подпись учителя:</div>
+                            <div class="border-b-2 border-slate-300 pb-1 h-6"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultActions" class="flex flex-wrap items-center justify-center gap-3">
+                <button id="pdfBtn" onclick="downloadCertificatePDF()" class="btn-3d btn-green px-6 py-3 text-sm sm:text-base">
+                    Скачать PDF
+                </button>
+                <button onclick="window.print()" class="btn-3d btn-blue px-6 py-3 text-sm sm:text-base">
+                    Распечатать
+                </button>
+                <button onclick="restartAll()" class="btn-3d btn-white px-6 py-3 text-sm sm:text-base">
+                    Пройти заново
+                </button>
+            </div>
+        </section>
+
     </main>
 
     <!-- ПОДВАЛ -->
-    <footer class="py-4 text-center text-xs sm:text-sm font-medium text-slate-600">
+    <footer class="relative z-10 py-5 text-center text-xs sm:text-sm font-semibold text-indigo-200">
         Владелец сайта: студентка группы РиЛ-324 Серебрякова Вероника
     </footer>
 
     <!-- МОДАЛЬНАЯ «ШПАРГАЛКА» -->
-    <div id="cheatsheetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-        <div class="bg-white border border-slate-200 rounded-2xl shadow-xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                <h2 class="text-lg sm:text-xl font-bold text-[#1b365d]">Шпаргалка грамотной речи</h2>
-                <button onclick="closeCheatsheet()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold transition">✕</button>
+    <div id="cheatsheetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="k-card max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 pop-in">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
+                <h2 class="text-xl font-black text-indigo-900">Шпаргалка грамотной речи</h2>
+                <button onclick="closeCheatsheet()" class="w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-black transition">✕</button>
             </div>
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                        <tr class="border-b-2 border-slate-200 text-xs font-black uppercase tracking-wider text-slate-500">
                             <th class="py-2 pr-3">Верно</th>
                             <th class="py-2 pl-3">Ошибка</th>
                         </tr>
@@ -707,13 +779,16 @@
                 </table>
             </div>
             <div class="flex justify-end pt-2">
-                <button onclick="closeCheatsheet()" class="btn-ink px-5 py-2 text-sm">Закрыть</button>
+                <button onclick="closeCheatsheet()" class="btn-3d btn-purple px-6 py-2.5 text-sm">Закрыть</button>
             </div>
         </div>
     </div>
 
     <script>
-        /* Данные для «Ловушки дня» (5 примеров) */
+        /* Буквенные бейджи вариантов вместо геометрических фигур */
+        const TILE_LABELS = ['А', 'Б', 'В', 'Г'];
+
+        /* «Ловушка дня» (5 примеров) */
         const TRAPS_DATA = [
             { right: 'надел пальто', wrong: 'одел пальто', rule: '«Одеть» можно кого-то, а «надеть» — что-то на себя.' },
             { right: 'их команда', wrong: 'ихняя команда', rule: 'Слова «ихний» нет в литературном языке. Верно — только «их».' },
@@ -722,7 +797,7 @@
             { right: 'класть на стол', wrong: 'ложить на стол', rule: 'Глагол «ложить» без приставки не употребляется. Верно — «класть».' }
         ];
 
-        /* Данные для модальной шпаргалки */
+        /* Шпаргалка */
         const CHEATSHEET_DATA = [
             { right: 'надел пальто', wrong: 'одел пальто' },
             { right: 'их команда', wrong: 'ихняя команда' },
@@ -734,46 +809,46 @@
 
         const LEVELS_META = [
             { id: 1, title: 'Новичок', desc: '10 вопросов на согласование слов (род, число, падеж).' },
-            { id: 2, title: 'Знаток', desc: '10 вопросов на речевые нормы и падежи.' },
+            { id: 2, title: 'Знаток', desc: '10 вопросов на речевые нормы, управление и падежи.' },
             { id: 3, title: 'Эксперт', desc: '9 заданий на правку и составление + 1 мини-текст.' }
         ];
 
         const QUESTIONS = {
             1: [
-                { q: 'Выбери правильное согласование со словом «кофе»:', options: ['вкусный кофе', 'вкусное кофе', 'вкусная кофе', 'вкусные кофе'], answer: 'вкусный кофе', rule: 'В строгой литературной норме «кофе» — мужского рода.' },
-                { q: 'Как правильно сказать о напитке «какао»?', options: ['горячее какао', 'горячий какао', 'горячая какао', 'горячие какао'], answer: 'горячее какао', rule: 'Несклоняемое слово «какао» относится к среднему роду.' },
-                { q: 'Найди грамотное словосочетание со словом «пальто»:', options: ['новое пальто', 'новый пальто', 'новая пальто', 'новые пальто'], answer: 'новое пальто', rule: 'Существительное «пальто» — среднего рода.' },
-                { q: 'Как правильно согласовать определение со словом «рельс»?', options: ['длинный рельс', 'длинная рельс', 'длинное рельс', 'длинная рельса'], answer: 'длинный рельс', rule: 'Слово «рельс» — мужского рода.' },
-                { q: 'Выбери правильный вариант со словом «туфля»:', options: ['правая туфля', 'правый туфля', 'правое туфля', 'правый туфель'], answer: 'правая туфля', rule: 'Слово «туфля» — женского рода.' },
-                { q: 'Как правильно сказать о «фасоли»?', options: ['спелая фасоль', 'спелый фасоль', 'спелое фасоль', 'спелые фасоль'], answer: 'спелая фасоль', rule: 'Существительное «фасоль» — женского рода.' },
-                { q: 'Найди верное согласование со словом «тюль»:', options: ['красивый тюль', 'красивая тюль', 'красивое тюль', 'красивая тюля'], answer: 'красивый тюль', rule: 'Слово «тюль» — мужского рода.' },
-                { q: 'Какой вариант верен для слова «рояль»?', options: ['большой рояль', 'большая рояль', 'большое рояль', 'большая рояля'], answer: 'большой рояль', rule: '«Рояль» — существительное мужского рода.' },
-                { q: 'Выбери правильное словосочетание со словом «мышь»:', options: ['серая мышь', 'серый мышь', 'серое мышь', 'серые мышь'], answer: 'серая мышь', rule: 'Существительное «мышь» (3-е склонение) — женского рода.' },
-                { q: 'Как правильно согласовать прилагательное со словом «шампунь»?', options: ['чёрный шампунь', 'чёрная шампунь', 'чёрное шампунь', 'чёрная шампуня'], answer: 'чёрный шампунь', rule: 'Слово «шампунь» — мужского рода.' }
+                { q: 'Выбери правильное согласование со словом «авеню»:', options: ['широкая авеню', 'широкий авеню', 'широкое авеню', 'широкие авеню'], answer: 'широкая авеню', rule: 'Несклоняемое слово «авеню» женского рода (как «улица»).' },
+                { q: 'Как правильно сказать о птице «фламинго»?', options: ['розовый фламинго', 'розовая фламинго', 'розовое фламинго', 'розовые фламинго'], answer: 'розовый фламинго', rule: 'Названия животных и птиц (кроме некоторых исключений) — мужского рода.' },
+                { q: 'Найди грамотное словосочетание со словом «мозоль»:', options: ['болезненная мозоль', 'болезненный мозоль', 'болезненное мозоль', 'болезненная мозоля'], answer: 'болезненная мозоль', rule: 'Существительное «мозоль» — женского рода.' },
+                { q: 'Как правильно согласовать прилагательное со словом «рояль»?', options: ['концертный рояль', 'концертная рояль', 'концертное рояль', 'концертная рояля'], answer: 'концертный рояль', rule: 'Слово «рояль» относится к мужскому роду.' },
+                { q: 'Выбери верный вариант со словом «салями»:', options: ['вкусная салями', 'вкусный салями', 'вкусное салями', 'вкусные салями'], answer: 'вкусная салями', rule: 'Слово «салями» женского рода (как и «колбаса»).' },
+                { q: 'Как правильно сказать о «жалюзи»?', options: ['новые жалюзи', 'новый жалюзи', 'новая жалюзи', 'новое жалюзи'], answer: 'новые жалюзи', rule: 'Слово «жалюзи» в русском языке обычно согласуется во множественном числе.' },
+                { q: 'Найди правильное согласование со словом «комментарий»:', options: ['подробный комментарий', 'подробная комментарий', 'подробное комментарий', 'подробная комментария'], answer: 'подробный комментарий', rule: 'Существительное «комментарий» — мужского рода.' },
+                { q: 'Какой вариант верен для слова «бандероль»?', options: ['тяжёлая бандероль', 'тяжёлый бандероль', 'тяжёлое бандероль', 'тяжёлые бандероль'], answer: 'тяжёлая бандероль', rule: 'Слово «бандероль» — женского рода.' },
+                { q: 'Выбери правильное словосочетание со словом «аэрозоль»:', options: ['новый аэрозоль', 'новая аэрозоль', 'новое аэрозоль', 'новые аэрозоль'], answer: 'новый аэрозоль', rule: 'Слово «аэрозоль» — мужского рода.' },
+                { q: 'Как правильно согласовать определение со словом «кольраби»?', options: ['свежая кольраби', 'свежий кольраби', 'свежее кольраби', 'свежие кольраби'], answer: 'свежая кольраби', rule: 'Слово «кольраби» женского рода (как и «капуста»).' }
             ],
             2: [
-                { q: 'Как правильно сказать в транспорте?', options: ['оплатить проезд', 'оплатить за проезд', 'оплатить о проезде', 'оплатить по проезду'], answer: 'оплатить проезд', rule: '«Оплатить» требует винительного падежа без предлога.' },
-                { q: 'Закончи фразу правильно: «Урок начался …»', options: ['согласно расписанию', 'согласно расписания', 'согласно расписанием', 'согласно о расписании'], answer: 'согласно расписанию', rule: 'Предлог «согласно» + дательный падеж (чему?).' },
-                { q: 'Выбери литературный вариант:', options: ['скучаю по родным', 'скучаю за родными', 'скучаю о родным', 'скучаю к родным'], answer: 'скучаю по родным', rule: 'Скучать нужно «по» кому-либо (дательный падеж).' },
-                { q: 'Как правильно сказать о своей одежде?', options: ['надеть пальто', 'одеть пальто', 'надеть брата', 'одеться пальто'], answer: 'надеть пальто', rule: 'Надевают одежду на себя (что?), а одевают кого-то (кого?).' },
-                { q: 'Выбери грамотную форму глагола:', options: ['класть на стол', 'ложить на стол', 'покласть на стол', 'ложиться тетрадь'], answer: 'класть на стол', rule: 'Без приставки употребляется только глагол «класть».' },
-                { q: 'Найди правильное местоимение:', options: ['их команда', 'ихняя команда', 'ихней команды', 'ихний тренер'], answer: 'их команда', rule: 'Местоимение «их» не изменяется. «Ихний» — ошибка.' },
-                { q: 'В каком варианте предлог «благодаря» употреблён ВЕРНО?', options: ['благодаря помощи', 'благодаря болезни', 'благодаря опозданию', 'благодаря ссоре'], answer: 'благодаря помощи', rule: '«Благодаря» используют только для положительных причин.' },
-                { q: 'Закончи предложение: «Мы пошли гулять …»', options: ['вопреки прогнозу', 'вопреки прогноза', 'вопреки прогнозом', 'вопреки о прогнозе'], answer: 'вопреки прогнозу', rule: 'Предлог «вопреки» требует дательного падежа (чему?).' },
-                { q: 'С каким словом верно числительное «двое»?', options: ['двое учеников', 'двое учениц', 'двое подруг', 'двое кошек'], answer: 'двое учеников', rule: 'Собирательные числительные не сочетаются с женским родом.' },
-                { q: 'Выбери верное управление:', options: ['удивляюсь вашей смелости', 'удивляюсь вашей смелостью', 'удивляюсь на вашу смелость', 'удивляюсь про смелость'], answer: 'удивляюсь вашей смелости', rule: 'Глагол «удивляться» + дательный падеж (чему?).' }
+                { q: 'Как правильно сказать о возвращении?', options: ['по приезде в город', 'по приезду в город', 'по приездом в город', 'по приезда в город'], answer: 'по приезде в город', rule: 'Предлог «по» в значении «после» требует предложного падежа: по приезде.' },
+                { q: 'Закончи фразу правильно: «Поезд прибыл …»', options: ['согласно графику', 'согласно графика', 'согласно графиком', 'согласно о графике'], answer: 'согласно графику', rule: 'Предлог «согласно» управляет дательным падежом (чему?).' },
+                { q: 'Выбери грамотный вариант:', options: ['заплатить за обед', 'заплатить обед', 'оплатить за обед', 'заплатить о обеде'], answer: 'заплатить за обед', rule: '«Заплатить ЗА что-то», но «оплатить ЧТО-ТО» (без предлога).' },
+                { q: 'Как правильно сказать о книге?', options: ['отзыв о книге', 'отзыв на книгу', 'отзыв за книгу', 'отзыв к книге'], answer: 'отзыв о книге', rule: 'Верно: «отзыв О книге», но «рецензия НА книгу».' },
+                { q: 'Выбери правильное сочетание с глаголом:', options: ['одержать победу', 'одержать поражение', 'сделать победу', 'потерпеть победу'], answer: 'одержать победу', rule: 'Победу одерживают, а поражение терпят.' },
+                { q: 'Найди правильную форму числительного:', options: ['около пятисот человек', 'около пятиста человек', 'около пятьсот человек', 'около пятистам человек'], answer: 'около пятисот человек', rule: 'В родительном падеже числительное «пятьсот» имеет форму «пятисот».' },
+                { q: 'Какой вариант соответствует норме?', options: ['преимущество перед соперником', 'преимущество над соперником', 'преимущество с соперником', 'преимущество к сопернику'], answer: 'преимущество перед соперником', rule: 'Верно: «преимущество ПЕРЕД кем-либо», но «превосходство НАД кем-либо».' },
+                { q: 'Выбери правильное управление:', options: ['уверен в победе', 'уверен о победе', 'уверен за победу', 'уверен на победу'], answer: 'уверен в победе', rule: 'Слово «уверен» требует предлога «в» + предложный падеж.' },
+                { q: 'С каким словом верно числительное «обоих»?', options: ['у обоих друзей', 'у обоих подруг', 'у обоих учениц', 'у обоих книг'], answer: 'у обоих друзей', rule: 'Форма «обоих» употребляется с мужским и средним родом, с женским — «обеих».' },
+                { q: 'Как правильно сказать о своём чувстве?', options: ['грущу по дому', 'грущу за домом', 'грущу к дому', 'грущу через дом'], answer: 'грущу по дому', rule: 'Глагол «грустить» требует предлога «по» + дательный падеж.' }
             ],
             3: [
-                { q: 'Исправь ошибку:\n«Утром я одел тёплую куртку и пошёл в школу.»', reference: 'Утром я надел тёплую куртку и пошёл в школу.', rule: 'Надевают одежду на себя: «надел куртку».' },
-                { q: 'Исправь ошибку:\n«Ихняя команда уверенно победила в турнире.»', reference: 'Их команда уверенно победила в турнире.', rule: 'Вместо «ихняя» употребляем «их».' },
-                { q: 'Исправь ошибку:\n«Согласно расписания экзамен начнётся в девять.»', reference: 'Согласно расписанию экзамен начнётся в девять.', rule: '«Согласно» + дательный падеж: расписанию.' },
-                { q: 'Исправь ошибку:\n«В автобусе нужно вовремя оплатить за проезд.»', reference: 'В автобусе нужно вовремя оплатить проезд.', rule: '«Оплатить проезд» без предлога «за».' },
-                { q: 'Исправь ошибку:\n«Не стоит ложить телефон на край парты.»', reference: 'Не стоит класть телефон на край парты.', rule: 'Без приставки говорим «класть».' },
-                { q: 'Исправь ошибку:\n«Я очень скучаю за летними каникулами.»', reference: 'Я очень скучаю по летним каникулам.', rule: 'Скучать «по» кому/чему (дательный падеж).' },
-                { q: 'Составь предложение со словосочетанием «вопреки погоде».', reference: 'Вопреки плохой погоде мы отлично погуляли в парке.', rule: 'Предлог «вопреки» требует дательного падежа.' },
-                { q: 'Исправь ошибку:\n«Благодаря сильной метели рейс задержали.»', reference: 'Из-за сильной метели рейс задержали.', rule: 'Для негативной причины используем «из-за».' },
-                { q: 'Исправь ошибку:\n«В классе сегодня отсутствовали трое девочек.»', reference: 'В классе сегодня отсутствовали три девочки.', rule: 'С женским родом используем «три», а не «трое».' },
-                { q: 'Мини-текст (исправь ошибки в 4 предложениях):\n«Утром я одел куртку и побежал на остановку. В автобусе я быстро оплатил за проезд. Согласно расписания первый урок должен был начаться через пять минут. Я забыл ложить учебник в рюкзак, поэтому попросил ихний экземпляр у соседа по парте.»', reference: 'Утром я надел куртку и побежал на остановку. В автобусе я быстро оплатил проезд. Согласно расписанию первый урок должен был начаться через пять минут. Я забыл положить учебник в рюкзак, поэтому попросил их экземпляр у соседа по парте.', rule: 'Исправлено 5 ошибок: надел, оплатил проезд, согласно расписанию, положить, их.' }
+                { q: 'Исправь ошибку:\n«По приезду в лагерь ребята сразу пошли на озеро.»', reference: 'По приезде в лагерь ребята сразу пошли на озеро.', rule: 'Предлог «по» (= после) требует предложного падежа: «по приезде».' },
+                { q: 'Исправь ошибку:\n«В новом кафе нужно сразу заплатить заказ у кассы.»', reference: 'В новом кафе нужно сразу оплатить заказ у кассы.', rule: 'Либо «оплатить заказ», либо «заплатить за заказ».' },
+                { q: 'Исправь ошибку:\n«У обеих братьев были одинаковые рюкзаки.»', reference: 'У обоих братьев были одинаковые рюкзаки.', rule: 'С существительными мужского рода употребляется форма «обоих».' },
+                { q: 'Исправь ошибку:\n«Он написал очень подробную рецензию о новом фильме.»', reference: 'Он написал очень подробную рецензию на новый фильм.', rule: 'Рецензия пишется НА что-то (а отзыв — О чём-то).' },
+                { q: 'Исправь ошибку:\n«На экзамене я смог справиться с около пятиста сложными задачами.»', reference: 'На экзамене я смог справиться примерно с пятьюстами сложными задачами.', rule: 'Творительный падеж от «пятьсот» — «пятьюстами».' },
+                { q: 'Исправь ошибку:\n«Спортсмен потерпел долгожданную победу в финале.»', reference: 'Спортсмен одержал долгожданную победу в финале.', rule: 'Победу одерживают, а поражение терпят.' },
+                { q: 'Составь предложение со словосочетанием «вопреки совету».', reference: 'Вопреки совету тренера игрок решил выйти на поле во втором тайме.', rule: 'Предлог «вопреки» требует дательного падежа.' },
+                { q: 'Исправь ошибку:\n«Я давно уже не слышал от неё, очень скучаю за ней.»', reference: 'Я давно уже не слышал о ней, очень скучаю по ней.', rule: 'Скучать «по» кому-либо (дательный/предложный падеж: по ней).' },
+                { q: 'Исправь ошибку:\n«По окончанию спектакля зрители долго аплодировали.»', reference: 'По окончании спектакля зрители долго аплодировали.', rule: 'Предлог «по» в значении «после» требует предложного падежа: «по окончании».' },
+                { q: 'Мини-текст (исправь ошибки в 4 предложениях):\n«По приезду домой я решил попить горячий какао. По окончанию ужина я сел писать рецензию о книге. Моя сестра тоже уделила время к чтению, а потом мы одели куртки. Вопреки прогноза погоды вечер оказался тёплым и спокойным.»', reference: 'По приезде домой я решил попить горячее какао. По окончании ужина я сел писать рецензию на книгу. Моя сестра тоже уделила время чтению, а потом мы надели куртки. Вопреки прогнозу погоды вечер оказался тёплым и спокойным.', rule: 'Исправлено 6 ошибок: по приезде, горячее какао, по окончании, рецензию на книгу, уделила время чтению, надели куртки, вопреки прогнозу.' }
             ]
         };
 
@@ -788,7 +863,7 @@
             answers: { 1: {}, 2: {}, 3: {} }
         };
 
-        /* Звуки через Web Audio API */
+        /* Звуки Web Audio API */
         let audioCtx = null;
         function playSound(type) {
             if (!state.soundEnabled) return;
@@ -797,24 +872,24 @@
                 if (audioCtx.state === 'suspended') audioCtx.resume();
                 const now = audioCtx.currentTime;
                 if (type === 'correct') {
-                    [523.25, 659.25, 783.99].forEach((freq, i) => {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
                         const o = audioCtx.createOscillator(), g = audioCtx.createGain();
                         o.type = 'sine';
-                        o.frequency.setValueAtTime(freq, now + i * 0.06);
-                        g.gain.setValueAtTime(0.07, now + i * 0.06);
-                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.32);
+                        o.frequency.setValueAtTime(freq, now + i * 0.055);
+                        g.gain.setValueAtTime(0.08, now + i * 0.055);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.3);
                         o.connect(g); g.connect(audioCtx.destination);
-                        o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.34);
+                        o.start(now + i * 0.055); o.stop(now + i * 0.055 + 0.32);
                     });
                 } else {
                     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-                    o.type = 'triangle';
-                    o.frequency.setValueAtTime(220, now);
-                    o.frequency.exponentialRampToValueAtTime(160, now + 0.24);
-                    g.gain.setValueAtTime(0.09, now);
-                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+                    o.type = 'sawtooth';
+                    o.frequency.setValueAtTime(210, now);
+                    o.frequency.exponentialRampToValueAtTime(140, now + 0.25);
+                    g.gain.setValueAtTime(0.06, now);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
                     o.connect(g); g.connect(audioCtx.destination);
-                    o.start(now); o.stop(now + 0.28);
+                    o.start(now); o.stop(now + 0.3);
                 }
             } catch (e) {}
         }
@@ -822,27 +897,6 @@
         function toggleSound() {
             state.soundEnabled = !state.soundEnabled;
             document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
-        }
-
-        /* 3D-анимация перелистывания страницы */
-        function triggerPageFlip(targetEl, direction = 'forward') {
-            if (!targetEl) return;
-            const page = document.getElementById('notebookPage');
-            const shadow = document.getElementById('flipShadow');
-            targetEl.classList.remove('page-flip-in', 'page-flip-back-in');
-            if (shadow) {
-                shadow.classList.remove('active');
-                void shadow.offsetWidth;
-                shadow.classList.add('active');
-            }
-            if (page) page.style.overflow = 'visible';
-            void targetEl.offsetWidth;
-            targetEl.classList.add(direction === 'backward' ? 'page-flip-back-in' : 'page-flip-in');
-            window.clearTimeout(triggerPageFlip._timer);
-            triggerPageFlip._timer = window.setTimeout(() => {
-                if (page) page.style.overflow = 'hidden';
-                if (shadow) shadow.classList.remove('active');
-            }, 500);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -867,19 +921,23 @@
             return 3;
         }
 
-        function showView(id, direction = 'forward') {
+        function showView(id) {
             ['homeView', 'gameView', 'levelCompleteView', 'finalView'].forEach(v => {
                 const el = document.getElementById(v);
-                const isTarget = v === id;
-                el.classList.toggle('hidden', !isTarget);
-                if (isTarget) triggerPageFlip(el, direction);
+                if (v === id) {
+                    el.classList.remove('hidden', 'pop-in');
+                    void el.offsetWidth;
+                    el.classList.add('pop-in');
+                } else {
+                    el.classList.add('hidden');
+                }
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function goHome() {
             stopConfetti();
-            showView('homeView', 'backward');
+            showView('homeView');
             updateHomeUI();
         }
 
@@ -901,8 +959,8 @@
         function renderCheatsheet() {
             document.getElementById('cheatsheetBody').innerHTML = CHEATSHEET_DATA.map(t => `
                 <tr>
-                    <td class="py-3 pr-3"><span class="teacher-hand text-3xl font-bold text-emerald-800">${t.right}</span></td>
-                    <td class="py-3 pl-3"><span class="wrong-strike text-sm sm:text-base font-medium">${t.wrong}</span></td>
+                    <td class="py-3 pr-3 font-extrabold text-emerald-700 text-base sm:text-lg">${t.right}</td>
+                    <td class="py-3 pl-3"><span class="wrong-strike text-sm sm:text-base font-bold">${t.wrong}</span></td>
                 </tr>
             `).join('');
         }
@@ -951,7 +1009,7 @@
                 document.getElementById('greetingTitle').textContent = `Привет, ${state.student.firstName} ${state.student.lastName} · ${state.student.className}`;
                 document.getElementById('homeTotalScore').textContent = getTotalScore();
                 const done = getTotalDone();
-                document.getElementById('mainStartBtn').textContent = done === 0 ? 'Начать' : (done === 30 ? 'Открыть итог' : 'Продолжить');
+                document.getElementById('mainStartBtn').textContent = done === 0 ? 'Начать игру!' : (done === 30 ? 'Открыть сертификат' : 'Продолжить игру →');
                 document.getElementById('viewCertificateBtn').classList.toggle('hidden', done === 0);
             } else {
                 login.classList.remove('hidden');
@@ -967,29 +1025,30 @@
                 const s = getLevelStats(lvl.id);
                 const isDone = s.done === s.total;
                 const isCurrent = state.student && lvl.id === activeId && !isDone;
-                const isLocked = !state.student || (lvl.id > activeId && !isDone);
 
-                let cls = 'locked', status = '🔒 Закрыто', statusCls = 'text-slate-400', btn = '';
+                let cls = 'locked', status = '🔒 Закрыто', btn = '';
                 if (isDone) {
                     cls = 'done';
                     status = `✓ ${s.score}/${s.total}`;
-                    statusCls = 'text-emerald-700';
                 } else if (isCurrent) {
                     cls = 'active';
-                    status = s.done > 0 ? `Пройдено ${s.done}/${s.total}` : 'Текущий';
-                    statusCls = 'text-[#1b365d]';
-                    btn = `<button onclick="startLevel(${lvl.id})" class="btn-ink w-full px-3 py-2 text-xs">${s.done > 0 ? 'Продолжить →' : 'Начать →'}</button>`;
+                    status = s.done > 0 ? `${s.done}/${s.total}` : 'Сейчас';
+                    btn = `<button onclick="startLevel(${lvl.id})" class="btn-3d btn-green w-full py-2 text-xs">${s.done > 0 ? 'Продолжить →' : 'Играть →'}</button>`;
                 }
+
+                const titleColor = cls === 'locked' ? 'text-white' : 'text-slate-900';
+                const descColor = cls === 'locked' ? 'text-indigo-100/80' : 'text-slate-600';
+                const badgeColor = cls === 'done' ? 'text-emerald-700' : (cls === 'active' ? 'text-indigo-700' : 'text-indigo-200');
 
                 return `
                     <div class="route-card ${cls}">
                         <div class="space-y-1.5">
-                            <div class="flex items-center justify-between text-xs font-semibold">
-                                <span class="text-slate-400">Шаг ${lvl.id}</span>
-                                <span class="${statusCls}">${status}</span>
+                            <div class="flex items-center justify-between text-xs font-extrabold">
+                                <span class="${cls === 'locked' ? 'text-indigo-200' : 'text-slate-400'}">Шаг ${lvl.id}</span>
+                                <span class="${badgeColor}">${status}</span>
                             </div>
-                            <div class="font-bold text-[#1b365d] text-base">${lvl.id}. «${lvl.title}»</div>
-                            <p class="text-xs text-slate-600 leading-relaxed">${lvl.desc}</p>
+                            <div class="font-black text-base ${titleColor}">${lvl.id}. «${lvl.title}»</div>
+                            <p class="text-xs font-semibold leading-relaxed ${descColor}">${lvl.desc}</p>
                         </div>
                         ${btn}
                     </div>
@@ -1000,14 +1059,14 @@
             const certCard = `
                 <div class="route-card ${allDone ? 'done' : 'locked'}">
                     <div class="space-y-1.5">
-                        <div class="flex items-center justify-between text-xs font-semibold">
-                            <span class="text-slate-400">Шаг 4</span>
-                            <span class="${allDone ? 'text-emerald-700' : 'text-slate-400'}">${allDone ? '✓ Доступен' : '🔒 Финал'}</span>
+                        <div class="flex items-center justify-between text-xs font-extrabold">
+                            <span class="${allDone ? 'text-slate-400' : 'text-indigo-200'}">Шаг 4</span>
+                            <span class="${allDone ? 'text-emerald-700' : 'text-indigo-200'}">${allDone ? '✓ Доступен' : '🔒 Финал'}</span>
                         </div>
-                        <div class="font-bold text-[#1b365d] text-base">Сертификат</div>
-                        <p class="text-xs text-slate-600 leading-relaxed">Оценка, конфетти из букв и именной PDF-бланк.</p>
+                        <div class="font-black text-base ${allDone ? 'text-slate-900' : 'text-white'}">Сертификат</div>
+                        <p class="text-xs font-semibold leading-relaxed ${allDone ? 'text-slate-600' : 'text-indigo-100/80'}">Оценка, конфетти из букв и PDF-бланк.</p>
                     </div>
-                    ${allDone ? `<button onclick="openFinalView()" class="btn-ink w-full px-3 py-2 text-xs">Открыть →</button>` : ''}
+                    ${allDone ? `<button onclick="openFinalView()" class="btn-3d btn-blue w-full py-2 text-xs">Открыть →</button>` : ''}
                 </div>
             `;
 
@@ -1040,23 +1099,28 @@
             state.currentLevel = id;
             const first = QUESTIONS[id].findIndex((_, i) => !state.answers[id][i]);
             state.currentQuestionIndex = first === -1 ? 0 : first;
-            showView('gameView', 'forward');
+            showView('gameView');
             renderQuestion(false);
         }
 
-        function renderQuestion(animateSheet = true) {
+        function renderQuestion(animate = true) {
             const lvl = state.currentLevel;
             const idx = state.currentQuestionIndex;
             const meta = LEVELS_META.find(m => m.id === lvl);
             const qList = QUESTIONS[lvl];
             const q = qList[idx];
 
-            if (animateSheet) triggerPageFlip(document.getElementById('questionSheet'), 'forward');
+            if (animate) {
+                const sheet = document.getElementById('questionSheet');
+                sheet.classList.remove('pop-in');
+                void sheet.offsetWidth;
+                sheet.classList.add('pop-in');
+            }
 
             document.getElementById('gameLevelTitle').textContent = `${lvl}. «${meta.title}»`;
             document.getElementById('gameScore').textContent = getTotalScore();
             document.getElementById('gameStreak').textContent = state.streak;
-            document.getElementById('questionCounter').textContent = `Задание ${idx + 1} из ${qList.length}`;
+            document.getElementById('questionCounter').textContent = `Вопрос ${idx + 1} / ${qList.length}`;
             const pct = Math.round(((idx + 1) / qList.length) * 100);
             document.getElementById('progressPercent').textContent = `${pct}%`;
             document.getElementById('progressBar').style.width = `${pct}%`;
@@ -1070,14 +1134,15 @@
             const hintBtn = document.getElementById('hint5050Btn');
 
             if (lvl === 1 || lvl === 2) {
-                document.getElementById('taskBadge').textContent = 'Выбери верный ответ';
+                document.getElementById('taskBadge').textContent = 'Выбери правильный ответ';
                 optBox.classList.remove('hidden');
                 expBox.classList.add('hidden');
                 hintBtn.classList.toggle('hidden', state.hintsUsed[lvl]);
                 optBox.innerHTML = shuffle(q.options).map((opt, i) => `
                     <button type="button" data-option="${opt.replace(/"/g, '&quot;')}" onclick="selectOption(this)"
-                        class="option-btn text-left p-4 font-medium text-[#1b365d] text-sm sm:text-base">
-                        <span class="inline-block text-xs font-bold text-slate-400 mr-2">${i + 1}.</span>${opt}
+                        class="answer-tile tile-${i}">
+                        <span class="tile-badge">${TILE_LABELS[i]}</span>
+                        <span>${opt}</span>
                     </button>
                 `).join('');
             } else {
@@ -1097,10 +1162,10 @@
             const lvl = state.currentLevel;
             if (state.hintsUsed[lvl]) return;
             const q = QUESTIONS[lvl][state.currentQuestionIndex];
-            const btns = Array.from(document.querySelectorAll('#optionsContainer .option-btn'));
+            const btns = Array.from(document.querySelectorAll('#optionsContainer .answer-tile'));
             shuffle(btns.filter(b => b.getAttribute('data-option') !== q.answer)).slice(0, 2).forEach(b => {
                 b.disabled = true;
-                b.classList.add('opacity-25', 'line-through');
+                b.classList.add('tile-dimmed');
             });
             state.hintsUsed[lvl] = true;
             document.getElementById('hint5050Btn').classList.add('hidden');
@@ -1110,13 +1175,13 @@
             const lvl = state.currentLevel, idx = state.currentQuestionIndex, q = QUESTIONS[lvl][idx];
             const ok = btn.getAttribute('data-option') === q.answer;
             document.getElementById('hint5050Btn').classList.add('hidden');
-            Array.from(document.querySelectorAll('#optionsContainer .option-btn')).forEach(b => {
+            Array.from(document.querySelectorAll('#optionsContainer .answer-tile')).forEach(b => {
                 b.disabled = true;
                 if (b.getAttribute('data-option') === q.answer) {
-                    b.classList.remove('opacity-25', 'line-through');
-                    b.classList.add('!border-emerald-600', '!bg-emerald-50', '!text-emerald-900');
-                } else if (b === btn && !ok) {
-                    b.classList.add('!border-red-500', '!bg-red-50', '!text-red-900');
+                    b.classList.remove('tile-dimmed');
+                    b.classList.add('tile-correct-ring');
+                } else {
+                    b.classList.add('tile-dimmed');
                 }
             });
             recordAnswer(lvl, idx, ok, q.answer, q.rule);
@@ -1143,20 +1208,21 @@
             document.getElementById('gameStreak').textContent = state.streak;
 
             const box = document.getElementById('feedbackBox');
-            box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-red-50', 'border-red-200');
+            box.classList.remove('hidden', 'bg-emerald-600', 'bg-rose-600');
+            box.style.boxShadow = ok ? '0 5px 0 #065f46' : '0 5px 0 #9f1239';
             if (ok) {
-                box.classList.add('bg-emerald-50', 'border-emerald-200');
-                document.getElementById('feedbackTitle').innerHTML = '<span class="text-emerald-800">Верно! +1 балл</span>';
+                box.classList.add('bg-emerald-600');
+                document.getElementById('feedbackTitle').textContent = 'Верно! +1 балл';
             } else {
-                box.classList.add('bg-red-50', 'border-red-200');
-                document.getElementById('feedbackTitle').innerHTML = '<span class="text-red-700">Ошибка. Запомни правило:</span>';
+                box.classList.add('bg-rose-600');
+                document.getElementById('feedbackTitle').textContent = 'Ошибка! Запомни правило:';
             }
             document.getElementById('feedbackCorrectWord').textContent = display;
             document.getElementById('feedbackRule').textContent = rule;
 
             const nextBtn = document.getElementById('nextQuestionBtn');
             const isLast = idx === QUESTIONS[lvl].length - 1;
-            nextBtn.textContent = isLast ? (lvl < 3 ? `Завершить ${lvl} уровень →` : 'К результатам и сертификату →') : 'Дальше →';
+            nextBtn.textContent = isLast ? (lvl < 3 ? `Итоги ${lvl} уровня →` : 'К результатам и сертификату →') : 'Дальше →';
             nextBtn.classList.remove('hidden');
         }
 
@@ -1177,13 +1243,13 @@
             const cur = LEVELS_META.find(m => m.id === lvl);
             const nxt = LEVELS_META.find(m => m.id === lvl + 1);
             document.getElementById('lvlDoneTitle').textContent = `${lvl} уровень «${cur.title}» завершён!`;
-            document.getElementById('lvlDoneSubtitle').textContent = `Хорошая работа! Теперь открой следующий этап — ${lvl + 1} уровень («${nxt.title}»).`;
+            document.getElementById('lvlDoneSubtitle').textContent = `Отличная игра! Открывай следующий этап — ${lvl + 1} уровень («${nxt.title}»).`;
             document.getElementById('lvlDoneScore').textContent = `${s.score} / ${s.total}`;
             document.getElementById('lvlDoneTotal').textContent = `${getTotalScore()} / 30`;
             document.getElementById('lvlNextBtn').textContent = lvl === 1
                 ? 'Перейти ко 2 уровню («Знаток») →'
                 : 'Перейти к 3 уровню («Эксперт») →';
-            showView('levelCompleteView', 'forward');
+            showView('levelCompleteView');
         }
 
         function proceedAfterLevel() {
@@ -1192,10 +1258,10 @@
         }
 
         function getGrade(score) {
-            if (score >= 27) return { mark: '5', head: 'Блестящий результат!', desc: 'Ты уверенно владеешь нормами грамотной речи.' };
-            if (score >= 21) return { mark: '4', head: 'Хороший результат!', desc: 'Совсем немного осталось до твёрдой пятёрки.' };
-            if (score >= 15) return { mark: '3', head: 'Неплохой старт!', desc: 'Загляни в шпаргалку и попробуй ещё раз.' };
-            return { mark: '✓', head: 'Работа выполнена!', desc: 'Повторение правил обязательно поможет набрать больше баллов.' };
+            if (score >= 27) return { mark: '5', head: 'Блестящий результат!', desc: 'Ты настоящий мастер грамотной речи!' };
+            if (score >= 21) return { mark: '4', head: 'Хороший результат!', desc: 'Отличная игра, совсем чуть-чуть до пятёрки!' };
+            if (score >= 15) return { mark: '3', head: 'Неплохой старт!', desc: 'Загляни в шпаргалку и попробуй побить рекорд.' };
+            return { mark: '✓', head: 'Отличная попытка!', desc: 'Повторение правил обязательно поможет набрать больше баллов.' };
         }
 
         function openFinalView() {
@@ -1203,20 +1269,16 @@
             document.getElementById('finalHeadline').textContent = g.head;
             document.getElementById('finalScoreText').textContent = `${score} из 30`;
             document.getElementById('finalComment').textContent = g.desc;
-            const markEl = document.getElementById('finalGradeMark');
-            markEl.textContent = g.mark;
-            markEl.style.color = g.mark === '✓' ? '#15803d' : '#dc2626';
+            document.getElementById('finalGradeMark').textContent = g.mark;
 
             const s = state.student || { firstName: 'Ученик', lastName: '', className: '8' };
             document.getElementById('certStudentName').textContent = `${s.firstName} ${s.lastName}`.trim();
             document.getElementById('certStudentClass').textContent = s.className;
             document.getElementById('certScore').textContent = score;
-            const certGradeEl = document.getElementById('certGrade');
-            certGradeEl.textContent = g.mark;
-            certGradeEl.style.color = g.mark === '✓' ? '#15803d' : '#dc2626';
+            document.getElementById('certGrade').textContent = g.mark;
             document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
 
-            showView('finalView', 'forward');
+            showView('finalView');
             if (score >= 21) startConfetti(); else stopConfetti();
         }
 
@@ -1228,14 +1290,14 @@
             c.width = window.innerWidth;
             c.height = window.innerHeight;
             const letters = ['А','Б','В','Г','Д','Е','Ё','Ж','З','К','Л','М','Н','О','П','Р','С','Т','Я'];
-            const colors = ['#1b365d', '#dc2626', '#15803d', '#2563eb', '#475569'];
-            const ps = Array.from({ length: 70 }, () => ({
+            const colors = ['#f43f5e', '#0ea5e9', '#f59e0b', '#10b981', '#fbbf24', '#ffffff'];
+            const ps = Array.from({ length: 80 }, () => ({
                 x: Math.random() * c.width,
                 y: -20 - Math.random() * c.height * 0.5,
-                vx: -1 + Math.random() * 2,
-                vy: 2 + Math.random() * 3,
+                vx: -1.2 + Math.random() * 2.4,
+                vy: 2.2 + Math.random() * 3.4,
                 r: Math.random() * 6,
-                vr: -0.04 + Math.random() * 0.08,
+                vr: -0.05 + Math.random() * 0.1,
                 s: 18 + Math.random() * 14,
                 l: letters[Math.floor(Math.random() * letters.length)],
                 col: colors[Math.floor(Math.random() * colors.length)]
@@ -1251,7 +1313,7 @@
                     ctx.translate(p.x, p.y);
                     ctx.rotate(p.r);
                     ctx.fillStyle = p.col;
-                    ctx.font = `bold ${p.s}px Caveat, Inter, sans-serif`;
+                    ctx.font = `900 ${p.s}px Montserrat, sans-serif`;
                     ctx.fillText(p.l, 0, 0);
                     ctx.restore();
                 });
@@ -1278,7 +1340,7 @@
                     margin: 10,
                     filename: `GramLab_Сертификат_${name}.pdf`,
                     image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: { scale: 2, backgroundColor: '#fcfdff' },
+                    html2canvas: { scale: 2, backgroundColor: '#ffffff' },
                     jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
                 }).from(document.getElementById('certificate')).save();
             } catch (e) {
